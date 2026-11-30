@@ -10,3 +10,5 @@
 `final/` = 기말 통합 상세요약+문제. 주차가 추가되면 `pN_*.py`를 더해 `gen.py`에서 이어 붙임: `python3 gen.py && node build.js` → `final.pdf`를 `신약개발개론_기말_통합 상세요약+문제.pdf`로 복사. 표지는 밝은 보라 톤(삼성노트는 기말 완성 후 한 번에 이전).
 
 13주차 보강(`week13/`, 10·13주차 휴강 보강 녹화 강의)은 재사용 페이지 없이 `content_a~d.py`에 작성: `python3 build.py && node build.js && python3 merge.py`.
+
+14주차(`week14/`, 2026-12-02 전임상연구)는 슬라이드 8~13·16~31이 12·13주차와 같아서, 겹치는 페이지는 PDF를 덮어쓰지 않고 `content_r.py`가 그 주차 content의 설명을 가져와 이번 슬라이드 번호·그림으로 새로 렌더링함(번호는 `renum`으로 바꿈). 새 내용(Q&A·CMC/CRO/CDMO·독성실험 종류·FDA 비임상 리뷰)은 `content_a~h.py`: `python3 build.py && node build.js && python3 merge.py`.
