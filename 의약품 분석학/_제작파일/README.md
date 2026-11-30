@@ -6,7 +6,7 @@ Claude가 PDF 노트를 만들 때 쓴 원본이야. 새 채팅에서 "의약품
 | 폴더 | 만든 PDF | 구성 |
 |---|---|---|
 | `중간고사_마스터요약/` | 의약품분석학II_중간고사_마스터요약_개념문제Lecture2-4_필기반영.pdf | 표지·개념 페이지(💡📖📐✍️🧠)·문제 페이지(왼쪽 문제/풀이칸, 오른쪽 정답·해설) |
-| `기말_마스터요약/` | 의약품분석학II_기말_마스터요약(PART1-5_질량분석·크로마토그래피기초).pdf | 중간고사 마스터와 같은 디자인. 객관식은 다답형(`kind=["multi"]`) 위주. `k10–k40` = 질량분석 PART 1–4, `k50_chrom` = 크로마토그래피 기초 PART 5, GC·LC는 `k60…`로 추가 후 `build.py`의 `MODS`에 넣기. 만들기: `sh make_img.sh` → `python3 build.py` → `NODE_PATH=$(npm root -g) node render.js "$PWD/out.pdf"` |
+| `기말_마스터요약/` | 의약품분석학II_기말_마스터요약(PART1-6_질량분석·크로마토그래피기초·GC).pdf | 중간고사 마스터와 같은 디자인. 객관식은 다답형(`kind=["multi"]`) 위주. `k10–k40` = 질량분석 PART 1–4, `k50_chrom` = 크로마토그래피 기초 PART 5, `k60_gc` = GC PART 6, LC는 `k70…`로 추가 후 `build.py`의 `MODS`에 넣기. 만들기: `sh make_img.sh` → `python3 build.py` → `NODE_PATH=$(npm root -g) node render.js "$PWD/out.pdf"` |
 | `강의_번역상세설명/` | 의약품분석학II-Lecture5_질량분석법_번역_상세설명.pdf, 의약품분석학II-Lecture6_Chromatography_번역_상세설명.pdf, 의약품분석학II-Lecture7_GC_번역_상세설명.pdf, 의약품분석학II-Lecture8_HPLC_번역_상세설명.pdf | 슬라이드 1장 = 1쪽, 한글 번역 + 상세 설명. 내용: Lecture 5 `content1–3.py`, Lecture 6 `l6_content1–3.py`, Lecture 7 `l7_content1–2.py`, Lecture 8 `l8_content1–2.py`. 만들기: `sh make_img.sh "../../강의.pdf"` → `python3 build.py l6` (또는 `l7`, `l8`) → `NODE_PATH=$(npm root -g) node render.js "$PWD/out.pdf"` |
 
 ## 중간고사_마스터요약 파일 역할
@@ -50,10 +50,7 @@ NODE_PATH=$(npm root -g) node render.js "$PWD/out.pdf"
 - `의약품 분석학/기말 넷째 수업 음성 정리(이론단·van Deemter·GC 칼럼).md` (+PDF): Lecture 6 슬라이드 30–45 마무리 + Lecture 7 슬라이드 12–23. ★교수님 강조: **van Deemter “모르면 제가 잘못 가르친 것”, “시험에도 나오고”**, H 단위는 길이·N은 단위 없음, N 계산 과제, 칼럼 변수 방향성. 다음 수업은 머무름 지수 나머지 → 운반 기체 → 검출기
 - `의약품 분석학/기말 다섯째 수업 음성 정리(머무름지수·운반기체·HPLC 칼럼·고정상·용리).md` (+PDF): 실제 순서는 오디오2→오디오1. Lecture 7 머무름 지수(가상 탄소수·표준점수 비유)·운반 기체(He가 가장 일반적) 마무리 → Lecture 8 HPLC 장치·충전 칼럼 이유·입자 크기·압력·UHPLC·가드 칼럼·가열·실리카/실라놀·결합상/C18/엔드캡핑·용리 세기·순상/역상·등용매. ★교수님 강조: **순상 vs 역상 “시험 잘 나옵니다. 약사 국시 단골”**, **“실라놀 꼭 기억해야 됩니다”**(테일링 원인), **C18이 가장 중요한 칼럼**, 용리 세기↑→t_R↓, 등용매 구분. 시험 안 냄: pH 2–8 숫자, D_m 만 배 숫자, 압력식 암기. **핸드아웃 슬라이드 22 머무름 기전 오기를 교수님이 정정**(순상=polar, 역상=hydrophobic) → Lecture 8 번역 PDF 주의 박스도 반영함
 - `의약품 분석학/기말 녹화 강의 정리(GC 검출기·약전 GC 정량 예).md` (+PDF): 보강 녹화 강의(42분) = Lecture 7 슬라이드 35–50. TCD·FID·ECD·NPD·FPD·PID·SCD·NCD·GC-MS(MSD)·AED·GC-ICP-MS·파괴/비파괴 + 펜토바르비탈나트륨 캡슐 정량(산성화·내부표준 n-트리코산·면적비·조작 조건). ★교수님 강조: **“각각의 작용 기전과 선택적으로 검출할 수 있는 물질의 특징”**, FID 숙제 **“벤젠은 FID로 검출 가능? 옥살산은?”**(벤젠 O, 옥살산 X), MS는 “설명 안 했다고 덜 중요한 건 전혀 아님”, 약전 예는 **“더 중요한 건 조작 조건”**. 정정: Q_T = 펜토바르비탈/내부표준 면적비, 주입부·검출기 약 225 ℃
-- **GC 끝** → 마스터 PART 6(GC) 만들 재료 다 모임 (넷째 수업 뒷부분 + 다섯째 수업 앞부분 + 녹화 강의)
-- **기말 마스터**: PART 1–5 완료(질량분석 + 크로마토그래피 기초) → PART 6(GC) 재료 완비, LC 끝나면 PART 7(LC) 추가
-- **PART 6(GC) 넣을 때 반드시 같이 할 것** (사용자 요청):
-  1. 넷째 수업 뒷부분(GC 장치·칼럼 숫자·WCOT/SCOT/PLOT·칼럼 변수 방향성·Like dissolves like·충전 칼럼·머무름 지수 도입)을 PART 6에 반영
-  2. 유속(부피유속 u_v, 길이유속 u_x = u_v/πr²) 설명을 PART 5 `c-tr`(머무름 파라미터) 페이지에 추가 — 셋째 수업 🗣️ “아주 중요한 파라미터”, “실험에서도 플로 레이트가 중요한 파라미터”, “내경만 알면 변환”
-  3. `k00_front.py` “읽기 전에 ①”의 “교수님이 직접 강조한 것” 카드에 크로마토그래피 항목 추가 (이온교환 수지 “시험 잘 나와요”, k′ “진짜로 중요”, 피크 폭, R ≥ 1.5·직접 계산, H 길이 단위·N 단위 없음·과제, van Deemter “모르면 제가 잘못 가르친 것”·“시험에도 나오고”, “k는 신경 쓰지 마세요”, 온도, 내로우·시메트릭)
+- **GC 끝** → 마스터 PART 6(GC)에 반영 완료 (넷째 수업 뒷부분 + 다섯째 수업 앞부분 + 녹화 강의)
+- **기말 마스터**: PART 1–6 완료(질량분석 + 크로마토그래피 기초 + GC, 77쪽·개념 40·문제 30) → LC 끝나면 PART 7(LC/HPLC, `k70_lc.py`) 추가. 이때 표지(흐름·칩·통계·목차·PART 카드), 족보 체크리스트, 강조 카드, `k90_final` 최종 정리 ⑤(LC)도 같이 갱신. 다섯째 수업의 HPLC 부분(장치·입자 크기·압력·실라놀·C18·엔드캡핑·순상/역상·용리 세기·등용매)은 PART 7 재료
+- ✅ PART 6 넣을 때 하기로 한 3가지 완료: 넷째 수업 GC 내용 반영(`k60_gc`), PART 5 `c-tr`에 유속(u_v, u_x = u_v/πr²) 추가, `k00_front` ‘읽기 전에 ①’에 크로마토그래피·GC 강조 카드 추가
 - PDF 만들기: `수업정리/` 폴더 — `python3 build.py 정리.md out.html` → `NODE_PATH=$(npm root -g) node render.js "$PWD/out.html" 정리.pdf "꼬리말"` (A4 세로, Noto Sans KR은 Google Fonts에서 불러옴)

@@ -2,7 +2,7 @@ import os, sys, glob, importlib
 D = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, D)
 
-MODS = ["k00_front", "k10_ms1", "k20_ms2", "k30_ms3", "k40_ms4", "k50_chrom", "k90_final"]
+MODS = ["k00_front", "k10_ms1", "k20_ms2", "k30_ms3", "k40_ms4", "k50_chrom", "k60_gc", "k90_final"]
 ENTRIES = []
 for m in MODS:
     ENTRIES += importlib.import_module(m).E
@@ -29,7 +29,7 @@ for e in ENTRIES:
     if pid in annot.NOTES: e["_note"] = annot.NOTES[pid]
 NOTE_HD = '<div class="mynote"><div class="nt">✍️ 내 필기</div>'
 
-FOOT = "의약품분석학 II · 기말고사 마스터 요약본 (Lecture 5 질량분석법 · Lecture 6 크로마토그래피 ~)"
+FOOT = "의약품분석학 II · 기말고사 마스터 요약본 (Lecture 5 질량분석법 · Lecture 6 크로마토그래피 · Lecture 7 GC ~)"
 
 CSS = r"""
 @page { size: 297mm 210mm; margin: 0; }
