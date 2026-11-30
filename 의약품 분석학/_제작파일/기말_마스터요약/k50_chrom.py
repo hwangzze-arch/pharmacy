@@ -65,7 +65,8 @@ detail="""<table class="t"><tr><th>기호</th><th>정의</th><th>의미</th></tr
 <tr><td>γ = t_r2 / t_r1</td><td>보정 안 한 상대 머무름</td><td>🗣️ “별로 쓸모가 없는데”</td></tr>
 <tr><td><b>k′</b> = t′_r / t_m</td><td>용량인자 (retention/capacity factor)</td><td>고정상 시간이 이동상 시간의 몇 배. <b>단위 없음</b></td></tr></table>
 <ul><li>🗣️ 비유: 집에 바로 간 친구 = t_m, 문방구·PC방·떡볶이 들른 친구 = 더 늦게 도착 (중간에 머문 시간 = t′_r)</li>
-<li>🗣️ t_r은 이동상 시간으로 “오염”돼 있어 비교에 위험 → k′로 비교</li></ul>""",
+<li>🗣️ t_r은 이동상 시간으로 “오염”돼 있어 비교에 위험 → k′로 비교</li>
+<li>🗣️ ★ <b>유속</b>: “실제로 <b>아주 중요한 파라미터</b>” (“실험에서도 <b>플로 레이트가 중요한 파라미터</b>”). <b>부피유속 u_v</b> = 단위 시간당 흘러간 이동상 부피(mL/min, <b>대부분 이걸 씀</b>) / <b>길이유속 u_x</b> = 단위 시간당 이동 거리(cm/min, van Deemter의 u). 🗣️ “칼럼 <b>내경만 알면</b>” 변환 → 개관 칼럼 <b>u_x = u_v/πr²</b></li></ul>""",
 formula="""<span class="fx">k′ = t′_r/t_m = (고정상 몰수)/(이동상 몰수) = c_s V_s / c_m V_m = K · V_s/V_m</span><br>
 → <g>k′ ∝ K ∝ t′_r</g>, <g>α = k′₂/k′₁ = K₂/K₁</g> → 🗣️ 분리의 가장 근본적인 이유 = <b>분배계수의 차이</b><br>
 <span class="fx">머무름부피 V_r = t_r · u_v</span> (유속에 무관, 잘 안 씀)""",

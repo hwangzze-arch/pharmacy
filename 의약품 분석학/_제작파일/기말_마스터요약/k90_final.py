@@ -122,4 +122,45 @@ D: 기체 ~10⁻⁵ · 액체 ~10⁻⁹ · 단백질 ~10⁻¹¹ m²/s<br>
 <div class="card trap"><div class="ct">⚠️ 마지막 체크</div>α엔 t′_r · w인지 w½인지 · H에 단위 · N에 단위 X · L 2배 → R √2배 · 개관 = A가 0 (C 아님) · 크기배제 = 큰 것 먼저</div>
 </div></div>""")
 
-E = [pairs, nums, chrom]
+gcf = dict(t="r", html=f"""
+<div class="hd"><span class="bd">최종 정리 ④</span><div class="tt"><h1>GC — 혼동 쌍 · 숫자 · 검출기 고르기</h1><div class="sb">Gas chromatography</div></div><span class="pt">{F}</span></div>
+<div class="body"><div class="main"><table class="t">
+<tr><th>헷갈리는 쌍</th><th>왼쪽</th><th>오른쪽</th></tr>
+<tr><td>GC vs LC 칼럼</td><td>GC = <b>개관</b> (A = 0, 15–100 m)</td><td>LC = <b>충전</b> (액체 Dₘ 작아 개관 불가)</td></tr>
+<tr><td>WCOT / SCOT / PLOT</td><td>벽 직접 / 지지체 위 액체</td><td>다공성 <b>고체</b>층 (흡착)</td></tr>
+<tr><td>길이 4배</td><td>분리도 <b>2배</b> (√L)</td><td>시간 <b>4배</b> (L)</td></tr>
+<tr><td>안지름↓</td><td>분리도↑</td><td>압력↑ · 용량↓</td></tr>
+<tr><td>막 두께</td><td>잘 머무는 물질: 얇게 (C↓)</td><td>잘 안 머무는 물질(k′ ≤ 5): <b>두껍게</b></td></tr>
+<tr><td>최적 유속</td><td>N₂ &lt; He &lt; H₂</td><td>최소 H는 비슷 (0.2–0.3 mm)</td></tr>
+<tr><td>가장 좋은 기체 vs 가장 흔한 기체</td><td>H₂ (빠르고 평평)</td><td><b>He</b> (H₂ 폭발 4%·수소화·MS)</td></tr>
+<tr><td>t′_r vs k′ (Kovats)</td><td>t′_r = t_r − t_m</td><td>k′ = t′_r/t_m → log 차라 결과 같음</td></tr>
+<tr><td>범용 vs 선택</td><td>TCD: 모든 물질, <b>둔감</b></td><td>ECD 등: 일부만, <b>예민</b></td></tr>
+<tr><td>FID 대상</td><td>산화될 수 있는 C (벤젠 O)</td><td>카보닐·카복실 C X (옥살산 X)</td></tr>
+<tr><td>ECD 전자</td><td>β 전자 = 빠름 → 포획 X</td><td>N₂에서 나온 <b>느린 전자</b> 포획 → 전류↓</td></tr>
+<tr><td>NPD vs NCD</td><td>NPD = N·P (알칼리 구슬)</td><td>NCD = N만 (NO + O₃)</td></tr>
+<tr><td>FPD 파장</td><td>P <b>536</b> nm</td><td>S <b>394</b> nm</td></tr>
+<tr><td>GC ECD vs HPLC ECD</td><td>전자 포획</td><td>전기화학</td></tr>
+<tr><td>파괴 vs 비파괴</td><td>FID·NPD·FPD·SCD·NCD·MS·AED·ICP</td><td><b>TCD·ECD·PID·IRD</b> (앞에 직렬)</td></tr>
+</table></div><div class="side">
+<div class="card"><div class="ct">🔎 이 물질엔 이 검출기</div>
+모든 성분·무기 기체(H₂O, CO₂) → <b>TCD</b><br>
+일반 유기물 정량 → <b>FID</b> (10⁷)<br>
+할로젠·나이트로 → <b>ECD</b> (fg)<br>
+유기인 농약·신경가스 → <b>NPD</b> (FPD도 P)<br>
+황 화합물 → <b>SCD</b> / <b>FPD</b> 394<br>
+질소 화합물 → <b>NCD</b> / NPD<br>
+방향족·불포화, 불꽃 X → <b>PID</b><br>
+원소별 동시 → <b>AED</b>, <b>GC-ICP-MS</b><br>
+구조 확인 → <b>MS(MSD)</b></div>
+<div class="card"><div class="ct">🔢 숫자 · 공식</div>
+개관: 안지름 0.1–0.53 mm · 막 0.1–5 μm · 길이 15–100 m<br>
+R = (√N/4)(γ − 1) → R ∝ √L<br>
+I = 100[n + (N−n)(log t′_r(x) − log t′_r(n))/(log t′_r(N) − log t′_r(n))]<br>
+슬라이드 예 I = 644 · 노말 알케인 I = 100 × C<br>
+운반 기체: N₂ 10 · He 32 · H₂ 60 cm/s (R 0.87 → 1.78)<br>
+⁶³Ni 반감기 ~101년 · TCD ≈ FID의 1/100<br>
+약전: × Q_T/Q_S × 1.097 · 칼럼 200 ℃ · 주입부·검출기 225 ℃ · N₂ · R ≥ 2.3 · 대칭 ≤ 2.0 · RSD ≤ 1.5%</div>
+<div class="card trap"><div class="ct">⚠️ 마지막 체크</div>√L · He가 흔함 · TCD 둔감 · FID 옥살산 X · ECD 느린 전자·전류↓ · NCD는 P X · PID 비파괴 · FID 운반 기체 N₂(H₂는 연료)</div>
+</div></div>""")
+
+E = [pairs, nums, chrom, gcf]
