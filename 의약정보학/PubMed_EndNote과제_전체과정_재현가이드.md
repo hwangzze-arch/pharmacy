@@ -151,6 +151,8 @@
 
 ## 3단계. 양식 3번 — 문헌 선택
 
+> 📋 43편을 한 편씩 어떻게 판정했는지는 **`PubMed_EndNote과제_문헌선별표_43편.pdf`**에 표로 정리해 뒀어.
+
 ### 3-1. 제목으로 1차 선택 (43편 → 24편)
 
 1. 6차 결과 화면에서 `Save` → Selection: **All results** / Format: **Summary (text)** → `Create file`
