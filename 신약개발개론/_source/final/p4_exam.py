@@ -7,4 +7,4 @@ def add():
     p4mc.add()
     p4ox.add()
     p4sa.add()
-    p4jb.add()   # 족보 기출 + 계산 (실전 32~41)
+    p4jb.add()   # 족보 기출 + 계산 (실전 32~40)
