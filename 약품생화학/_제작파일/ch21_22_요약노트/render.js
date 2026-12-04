@@ -11,7 +11,7 @@ const path = require('path');
     const res = [];
     const sel = '.main,.side,.acol,.qcard,.page';
     const over = (pg) => {
-      const bad = [...pg.querySelectorAll('.main,.side,.acol')].some(c => c.scrollHeight > c.clientHeight + 1);
+      const bad = [...pg.querySelectorAll('.main,.side,.qh')].some(c => c.scrollHeight > c.clientHeight + 1);
       const work = pg.querySelector('.work');
       const wsmall = work ? (work.classList.contains('hasnote') ? work.scrollHeight > work.clientHeight + 1 : work.clientHeight < 90) : false;
       return bad || wsmall;
