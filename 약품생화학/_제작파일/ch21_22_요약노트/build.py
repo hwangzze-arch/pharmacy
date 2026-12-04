@@ -137,6 +137,19 @@ tr.hl td{background:#ffe3e3;}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
 
+/* 문제 쪽: 문제 바로 밑에 정답·해설, 한 쪽에 두 문제 */
+.qrow{display:flex;flex:1;min-height:0;}
+.qh{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:7px;overflow:hidden;box-sizing:border-box;}
+.qh + .qh{border-left:1.5px dashed #cfc8b6;padding-left:14px;margin-left:14px;}
+.qh .hd h1{font-size:16.5px;}
+.qh .hd .pt{font-size:10px;padding:2px 8px;white-space:normal;max-width:34%;text-align:center;line-height:1.3;}
+.qh .qcard{padding:7px 11px;}
+.qh .acol{flex:none;overflow:visible;padding:7px 11px;}
+.qh .ans{margin:3px 0 4px 0;}
+body.measure{width:486px;--fs:11.4px;font-size:11.4px;line-height:1.66;}
+body.measure .qh{overflow:visible;margin-bottom:20px;}
+body.measure .qh + .qh{border:0;padding:0;margin-left:0;}
+
 :root{--paper:#faf8f3;}
 .page{line-height:1.66;}
 .orig{background:#f6f7fb;border:1px solid #d5daea;border-radius:8px;padding:5px 10px;margin:5px 0 2px 0;font-family:'Noto Serif','Noto Sans KR',serif;font-size:.95em;line-height:1.5;color:#283044;}
@@ -208,8 +221,8 @@ def concept(i, n, e):
 
 KIND = {"mc": "객관식", "multi": "다답형 · 맞는 것 모두", "sa": "주관식·서술형", "calc": "계산", "tf": "O / X", "bl": "빈칸 채우기", "tb": "교수님 기출 · TB", "txt": "원서 연습문제", "chk": "개념확인"}
 
-def question(i, n, e):
-    kinds = "".join(f'<span class="qk {k}">{KIND[k]}</span>' for k in e["kind"])
+def qblock(k, n, e):
+    kinds = "".join(f'<span class="qk {x}">{KIND[x]}</span>' for x in e["kind"])
     src = f'<span class="qsrc">{e["src"]}</span>' if e.get("src") else ""
     steps = "".join(f'<div class="st"><span class="n">Step {j+1}</span><div class="c">{s[0]}' + (f'<div class="why">{s[1]}</div>' if len(s) > 1 and s[1] else "") + '</div></div>' for j, s in enumerate(e.get("steps", [])))
     opx = f'<div class="sec" style="color:#0f6b52;margin-top:4px">🔍 보기별 해설</div><div class="opx">{e["opx"]}</div>' if e.get("opx") else ""
@@ -220,35 +233,66 @@ def question(i, n, e):
     aen = f'<div class="aen">{e["aen"]}</div>' if e.get("aen") else ""
     nt = e.get("_note")
     wnote = NOTE_HD + nt[1] + '</div>' if nt else ""
-    return f'''<section class="page">
+    return f'''<div class="qh" data-k="{k}">
 <div class="hd q"><span class="bd">{e.get("badge") or f"문제 {n:02d}"}</span><div class="tt"><h1>{e["title"]}</h1><div class="sb">{e.get("sub","")}</div></div><span class="pt">{e["part"]}</span></div>
-<div class="qbody"><div class="qcol"><div class="qcard">{kinds}{src}{en}<div class="qtext">{e["q"]}</div></div>
-<div class="work{' hasnote' if wnote else ''}"><span class="wl">✏️ 내 풀이 — 먼저 풀고 오른쪽을 보세요</span>{wnote}</div></div>
-<div class="acol"><span class="al">정답 및 해설</span><div class="ans">정답 : {e["a"]}</div>{aen}{stitle}{steps}{opx}{extra}
-<div class="qone{qimp}"><span class="lb">🧠 한 줄</span>{e["one"]}</div></div></div>
-{foot(i)}</section>'''
+<div class="qcard">{kinds}{src}{en}<div class="qtext">{e["q"]}</div></div>
+<div class="acol"><span class="al">정답 및 해설</span><div class="ans">정답 : {e["a"]}</div>{aen}{stitle}{steps}{opx}{extra}{wnote}
+<div class="qone{qimp}"><span class="lb">🧠 한 줄</span>{e["one"]}</div></div></div>'''
+
+def qpage(i, blocks):
+    return f'<section class="page qp{" pair" if len(blocks) == 2 else ""}"><div class="qrow">{"".join(blocks)}</div>{foot(i)}</section>'
 
 def raw(i, e):
     return f'<section class="page {e.get("cls","")}">{e["html"]}{foot(i)}</section>'
 
-pages = []
+import json
+FITF = os.path.join(D, "fit.json")
+FIT = json.load(open(FITF)) if os.path.exists(FITF) else {}
+HMAX = 706          # 쪽 안쪽 높이(px) — 문제 두 개가 나란히 들어갈 수 있는 높이
+def fits(k):
+    return FIT.get(str(k), 9999) <= HMAX
+groups, k = [], 0
+while k < len(ENTRIES):
+    e = ENTRIES[k]
+    if (e["t"] == "q" and k + 1 < len(ENTRIES) and ENTRIES[k + 1]["t"] == "q"
+            and ENTRIES[k + 1].get("part") == e.get("part") and fits(k) and fits(k + 1)):
+        groups.append([k, k + 1]); k += 2
+    else:
+        groups.append([k]); k += 1
+PAGE_OF = {}
+for p, g in enumerate(groups):
+    for k in g: PAGE_OF[k] = p + 1
+NUM = {}
 cn = qn = mq = 0
-rng = {}
-for e in ENTRIES:
-    i = len(pages) + 1
-    if e["t"] == "c":
-        cn += 1; pages.append(concept(i, cn, e))
+for k, e in enumerate(ENTRIES):
+    if e["t"] == "c": cn += 1; NUM[k] = cn
     elif e["t"] == "q":
         qn += 1
         if not e.get("badge"): mq += 1
-        pages.append(question(i, mq, e))
+        NUM[k] = mq
+pages = []
+measure = []
+for g in groups:
+    i = len(pages) + 1
+    e = ENTRIES[g[0]]
+    if e["t"] == "c":
+        pages.append(concept(i, NUM[g[0]], e))
+    elif e["t"] == "q":
+        pages.append(qpage(i, [qblock(k, NUM[k], ENTRIES[k]) for k in g]))
+        measure += [qblock(k, NUM[k], ENTRIES[k]) for k in g]
     else:
         pages.append(raw(i, e))
+rng = {}
+qc = 0
+for k, e in enumerate(ENTRIES):
+    if e["t"] == "q": qc += 1
     pk = e.get("part")
     if pk and e["t"] in "cq":
+        i = PAGE_OF[k]
         r = rng.setdefault(pk, {"p": [i, i], "c": [], "q": []})
         r["p"][1] = i
-        r["c" if e["t"] == "c" else "q"].append(cn if e["t"] == "c" else qn)
+        r["c" if e["t"] == "c" else "q"].append(NUM[k] if e["t"] == "c" else qc)
+open(os.path.join(D, "measure.html"), "w").write(f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>{CSS}</style></head><body class="measure">{"".join(measure)}</body></html>')
 html = "".join(pages).replace("{TOTAL}", str(len(pages)))
 for pk, r in rng.items():
     s = f'p.{r["p"][0]}–{r["p"][1]} · 개념 {min(r["c"]):02d}–{max(r["c"]):02d} · 문제 {min(r["q"]):02d}–{max(r["q"]):02d}' if r["c"] and r["q"] else f'p.{r["p"][0]}–{r["p"][1]}'
@@ -261,7 +305,7 @@ for k, e in enumerate(ENTRIES):
     if e["t"] == "c": c2 += 1
     if e["t"] == "q": q2 += 1
     if e.get("id"):
-        ids[e["id"]] = (k + 1, c2 if e["t"] == "c" else q2, e["t"])
+        ids[e["id"]] = (PAGE_OF[k], c2 if e["t"] == "c" else q2, e["t"])
 def ref(m):
     v = ids.get(m.group(1))
     if not v:
@@ -282,13 +326,13 @@ for k, e in enumerate(ENTRIES):
     if pk != _last:
         _last = pk; _rows.append(f'<div class="tr part">{pk}</div>')
         qs = [(j, x) for j, x in enumerate(ENTRIES) if x.get("part") == pk and x["t"] == "q"]
-        _qrow = (qs[0][0] + 1, len(qs), sum(1 for _, x in qs if "tb" in x.get("kind", [])))
+        _qrow = (qs[0][0], len(qs), sum(1 for _, x in qs if "tb" in x.get("kind", [])))
     if e["t"] == "c":
         _c += 1
         t = re.sub(r"<[^>]+>", "", e["title"])
-        _rows.append(f'<div class="tr"><span class="bg c">개념</span><span class="nm">{_c:02d}</span><span class="ti">{t}</span><span class="pg">{k + 1}</span></div>')
-    elif k + 1 == _qrow[0]:
-        p0, nq_, nt_ = _qrow
+        _rows.append(f'<div class="tr"><span class="bg c">개념</span><span class="nm">{_c:02d}</span><span class="ti">{t}</span><span class="pg">{PAGE_OF[k]}</span></div>')
+    elif k == _qrow[0]:
+        p0, nq_, nt_ = _qrow; p0 = PAGE_OF[p0]
         _rows.append(f'<div class="tr"><span class="bg q">문제</span><span class="nm">{nq_}개</span><span class="ti">개념확인 {nq_ - nt_} · 교수님 TB {nt_}</span><span class="pg">{p0}</span></div>')
 _rows.append('<div class="tr part">FINAL</div>')
 _rows.append(f'<div class="tr"><span class="bg f">정리</span><span class="nm">✓</span><span class="ti">혼동 쌍 · 숫자 카드 · 약물 표적 총정리</span><span class="pg">{ids["f-pairs"][0]}</span></div>')
@@ -296,4 +340,4 @@ html = html.replace("{TOC}", "".join(_rows)).replace('class="toc"', f'class="toc
 html = html.replace("{NC}", str(cn)).replace("{NQ}", str(qn)).replace("{NTB}", str(ntb)).replace("{NMY}", str(qn - ntb))
 html = f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>Chap21_22 시험대비 요약노트(TB추가)</title><style>{CSS}</style></head><body>{html}</body></html>'
 open(os.path.join(D, "index.html"), "w").write(html)
-print("pages", len(pages), "concepts", cn, "questions", qn)
+print("pages", len(pages), "concepts", cn, "questions", qn, "paired", sum(len(g) == 2 for g in groups), "fit", len(FIT))
