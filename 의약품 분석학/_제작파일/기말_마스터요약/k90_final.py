@@ -163,4 +163,46 @@ I = 100[n + (N−n)(log t′_r(x) − log t′_r(n))/(log t′_r(N) − log t′
 <div class="card trap"><div class="ct">⚠️ 마지막 체크</div>√L · He가 흔함 · TCD 둔감 · FID 옥살산 X · ECD 느린 전자·전류↓ · NCD는 P X · PID 비파괴 · FID 운반 기체 N₂(H₂는 연료)</div>
 </div></div>""")
 
-E = [pairs, nums, chrom, gcf]
+lcf = dict(t="r", html=f"""
+<div class="hd"><span class="bd">최종 정리 ⑤</span><div class="tt"><h1>HPLC — 혼동 쌍 · 숫자 · 검출기 고르기</h1><div class="sb">High-performance liquid chromatography</div></div><span class="pt">{F}</span></div>
+<div class="body"><div class="main"><table class="t">
+<tr><th>헷갈리는 쌍</th><th>왼쪽</th><th>오른쪽</th></tr>
+<tr><td>GC vs LC 칼럼</td><td>GC = 개관 (기체 Dₘ 큼)</td><td>LC = <b>충전</b> (액체 Dₘ ~10⁴배 작아 C항 폭발)</td></tr>
+<tr><td>입자↓</td><td>A↓ C↓ H↓ N↑(∝1/d_p) · u_opt↑ · 평평</td><td><pk>압력↑ (∝ 1/d_p²)</pk> → UHPLC 1,000 bar</td></tr>
+<tr><td>실라놀</td><td>pH 2–3 Si–OH</td><td>pH &gt; 3 <b>Si–O⁻</b> → 아민 약물 tailing</td></tr>
+<tr><td>pH 한계</td><td>pH &lt; 2: 실록산 <b>가수분해</b> (아이소부틸로 보호)</td><td>pH &gt; 8: 실리카 <b>용해</b> (에틸렌 브리지 → 12)</td></tr>
+<tr><td>흡착 vs 분배</td><td>실리카 그 자체 = 흡착 (학부 실험)</td><td><b>결합상 = 분배</b> (HPLC)</td></tr>
+<tr><td>실란화 vs 엔드캡</td><td>Cl–Si(CH₃)₂–R → C18 붙이기</td><td><b>ClSi(CH₃)₃</b> → 남은 실라놀 막기</td></tr>
+<tr><td>극성 vs 비극성 결합상</td><td>아미노·시아노·다이올</td><td><b>C18 = ODS</b> · C8 · 페닐</td></tr>
+<tr><td>순상 vs 역상 — 센 용매</td><td>순상: <b>더 극성</b> (EtOAc↑)</td><td>역상: <b>덜 극성</b> (ACN·MeOH↑)</td></tr>
+<tr><td>순상 vs 역상 — 기전</td><td>순상: <b>극성 상호작용</b></td><td>역상: <b>소수성 상호작용</b> (옛 슬라이드 22 오기)</td></tr>
+<tr><td>등용매 vs 기울기 — 장점</td><td>시간 손실 없음 · 단순·저렴·신뢰</td><td>분리↑ · 늦은 피크 날카로움 · 감도↑ · 세척</td></tr>
+<tr><td>등용매 vs 기울기 — 단점</td><td>성분 수 제한 · 불순물 축적</td><td>재평형 · 검출기 제한 · 드리프트 · 복잡</td></tr>
+<tr><td>He 퍼징 vs 진공 탈기</td><td>He는 거의 안 녹음 → 쫓아냄 (옛날)</td><td>미세 구멍 관 → 기체만 빠짐 (요즘)</td></tr>
+<tr><td>로드 vs 주입</td><td>펌프 → 칼럼 직행, 대기압에서 루프 채움</td><td>60° → 펌프 용매가 루프 시료를 칼럼으로</td></tr>
+<tr><td>VWD vs PDA</td><td>파장 선택 → 셀, <b>한 파장</b>, 크로마토그램</td><td>셀 → 분광, <b>전 파장</b>, + 스펙트럼 (정성)</td></tr>
+<tr><td>범용 검출기</td><td><b>ELSD</b>: 기울기 ○, 드리프트 없음</td><td><b>RI</b>: 기울기 ×, 감도 1/1000</td></tr>
+<tr><td>HPLC ECD vs GC ECD</td><td>전기화학 (산화·환원 전류)</td><td>전자 포획 (할로젠)</td></tr>
+</table></div><div class="side">
+<div class="card"><div class="ct">🔎 이 상황엔 이 검출기</div>
+발색단 있는 약 반복 정량 → <b>UV(VWD)</b><br>
+피크 정체 확인(스펙트럼) → <b>PDA(DAD)</b><br>
+형광 약물 (드묾) → <b>FLD</b><br>
+발색단 없음 + 기울기 → <b>ELSD</b><br>
+발색단 없음 + 등용매·고농도 → <b>RI</b><br>
+당·페놀 등 산화·환원 → <b>ECD</b><br>
+감도·선택성·구조 최고 → <b>MS</b><br>
+<b>기울기 ×: ECD, RI</b></div>
+<div class="card"><div class="ct">🔢 숫자 · 공식</div>
+N ≈ 3000·L(cm)/d_p(μm) · P ∝ u·η·L/(r²·d_p²)<br>
+HPLC 70–400 bar (학부 400) · UHPLC ~1,000 bar · 1.5–2.0 μm<br>
+4 μm N ≈ 2,000 vs 1.7 μm N ≈ 7,500 · 1 μm면 ~2,300 bar<br>
+칼럼 1–5 mm × 2–30 cm · 예: 4.6 × 250 mm 5 μm ODS<br>
+가열: 실온 + 10 ℃ · 실라놀 pKa 2–3 · 실리카 pH 2–8<br>
+O₂ UV 흡수 200–250 nm · 펌프 400 bar · 피스톤 100/50 μL · 사파이어<br>
+루프 2–1000 μL (실험 20 μL) · 플로우 셀 1 cm 8 μL · 검출기 부피 &lt; 띠의 20%<br>
+RI 검출 한계 UV의 ~1,000배 나쁨</div>
+<div class="card trap"><div class="ct">⚠️ 마지막 체크</div>LC = 충전 · d_p² · Si–O⁻ ↔ 아민 · 결합상 = 분배 · 엔드캡 = 트라이메틸실릴 · 역상은 덜 극성이 셈 · 기울기는 약 → 강 · 재평형 · ECD·RI 기울기 × · PDA = 정성 · ELSD 드리프트 없음 · <b>IR·라만은 시험 범위 밖</b></div>
+</div></div>""")
+
+E = [pairs, nums, chrom, gcf, lcf]

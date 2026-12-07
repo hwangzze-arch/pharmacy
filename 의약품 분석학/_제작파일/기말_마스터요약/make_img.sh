@@ -5,3 +5,4 @@ mkdir -p img
 pdftoppm -r 100 -jpeg -jpegopt quality=82 "$SRC/의약품분석학II-Lecture5_질량분석법.pdf" img/L5
 pdftoppm -r 100 -jpeg -jpegopt quality=82 "$SRC/의약품분석학II-Lecture6_Chromatography.pdf" img/L6
 pdftoppm -r 100 -jpeg -jpegopt quality=82 "$SRC/의약품분석학II-Lecture7_GC.pdf" img/L7
+pdftoppm -r 100 -jpeg -jpegopt quality=82 "$SRC/의약품분석학II-Lecture8_HPLC-1.pdf" img/L8
