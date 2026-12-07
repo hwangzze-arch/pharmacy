@@ -307,8 +307,8 @@ SET("세트 4 · ★ 국시형 20지선다 — 정균 항생제 고르기",
      dict(q="50S 소단위에 결합하는 것을 모두 고르시오.", n=5, ans=[11, 12, 13, 14, 15],
           exp=["O|⑫::클로람페니콜.", "O|⑬⑭::매크롤라이드.", "O|⑮⑯::린코사마이드.",
                "X|⑧⑨⑩⑪⑳::30S 저해제.", "X|①②③④⑤⑥⑦⑰⑱⑲::리보솜 저해제 아님."]),
-     dict(q="혐기성 세균에 특히 우수한 것을 1개 고르시오.", n=1, ans=[14],
-          exp=["O|⑮::클린다마이신.", "X|⑧⑨⑳::아미노글리코사이드는 혐기성에 X."]),
+     dict(q="Cl을 붙인 반합성 약으로, 혐기성 세균에 특히 우수한 것을 1개 고르시오.", n=1, ans=[14],
+          exp=["O|⑮::클린다마이신.", "X|⑯::링코마이신 — 천연(Cl 없음), 지금은 주로 동물.", "X|⑧⑨⑳::아미노글리코사이드는 혐기성에 X."]),
     ], cols=3)
 
 SET("세트 5 · 테트라사이클린 · 클로람페니콜",
@@ -419,6 +419,7 @@ CHEAT2 = [
 FINAL_HEAD = ["계열", "결합", "스펙트럼", "정균/살균", "대표 부작용", "포인트"]
 FINAL_ROWS = [
     ["폴리믹신", "LPS·막", "그람(−)", "살균", "신독성·신경독성", "last-line · 콜리스틴 = E"],
+    ["그라미시딘", "막 (이온 채널)", "그람(+)", "—", "용혈 → 외용", "D = A+B+C · <i>Bacillus brevis</i>"],
     ["아미노글리코사이드", "30S (16S)", "broad", "살균 (스펙티노마이신만 정균)", "신독성·이독성", "혐기성 X · IV/IM"],
     ["테트라사이클린", "30S", "<b>대표 broad</b>", "정균", "치아 변색·광과민성", "고리 4개 · -cycline"],
     ["클로람페니콜", "50S (23S)", "<b>대표 broad</b>", "정균", "골수 독성·재생불량성 빈혈", "선진국 X"],
@@ -450,7 +451,7 @@ _toc = [("00", "공부법 · 읽지 말고 풀기", "How to study", "2"),
         ("02", "요약 · 세포막 파괴제 · 리보솜", "Membrane · Ribosome", "4"),
         ("03", "요약 · 아미노글리코사이드", "Aminoglycosides", "6"),
         ("04", "요약 · ★ 정균 STT LCM", "Bacteriostatic", "8"),
-        ("05", "요약 · 테트라 · 클로람페니콜 · 매크롤라이드 · 린코", "50S · 30S", "9"),
+        ("05", "요약 · 테트라 · 클로람페니콜 · 매크롤라이드 · 린코", "30S · 50S", "9"),
         ("06", "실전 세트 1–8 (구조 1 · 20지선다 1)", "Practice sets", str(_p_sets)),
         ("07", "암기 공식 · 시험 직전 한 장", "Cheat sheet", str(_p_cheat)),
         ("✓", "종합 비교표", "Final table", str(_p_cheat + 1))]
@@ -461,7 +462,7 @@ K.cover_page(f'''<section class="page cover2v">
 <div class="cv-h"><span class="t1">항생제 4편</span><span class="t2" style="font-size:90px">단백질 합성</span><span class="t3">세포막 파괴제 · 30S/50S 저해제 · 정균</span></div>
 <div class="cv-flow">폴리믹신 → 리보솜 → 아미노글리코사이드 → 테트라 → 클로람페니콜 → 매크롤라이드 → 린코</div>
 <div class="cv-chips"><span class="cv-chip">상세 요약 {N_SUMMARY}</span><span class="cv-chip">실전 세트 {len(SETS)} · {_nq}문항</span><span class="cv-chip">20지선다 정균 세트</span><span class="cv-chip">페이지별 셀프테스트</span><span class="cv-chip">녹취록 3개 반영</span></div>
-<div class="cv-txt"><span class="r">범위 = Antibiotics (4) 2~20쪽</span> · 녹취록 수업11~13 · 시험 12/10(목) 또는 12/14(월) (미정).<br>
+<div class="cv-txt"><span class="r">범위 = Antibiotics (4) 2~20쪽</span> · 녹취록 수업11~13 · 시험 <b>12/11(금)</b>.<br>
 형식: <b>보기 ①~⑪ 세트 → 문항별 지정 개수 고르기</b> · 서술형 없음.<br>
 교수님: 국시에 <b>"bacteriostatic" 키워드</b>로 박스에서 골라내는 문제 → STT LCM.<br>
 교수님 녹취에서 강조한 건 🎯, 출제 유력은 ★로 표시했어.</div></div>
@@ -470,7 +471,7 @@ K.cover_page(f'''<section class="page cover2v">
 <div class="cv-st"><b>{N_SUMMARY}</b><span>요약 페이지<br>슬라이드+녹취록</span></div>
 <div class="cv-st"><b>{len(SETS)}</b><span>실전 세트<br>{_nq}문항</span></div>
 <div class="cv-st"><b>20</b><span>지선다 정균<br>실전형 세트</span></div>
-<div class="cv-st"><b>미정</b><span>시험 날짜<br>12/10 또는 12/14</span></div></div>
+<div class="cv-st"><b>12/11</b><span>시험<br>금요일</span></div></div>
 <div class="cv-parts">
 <div class="cv-p" style="border-top-color:#7a1fb0"><div class="a">세포막 파괴제</div><div class="b">폴리믹신 · 콜리스틴 · 그라미시딘 · last-line</div></div>
 <div class="cv-p" style="border-top-color:#d61f7a"><div class="a">30S 저해제</div><div class="b">아미노글리코사이드 · 테트라사이클린</div></div>

@@ -19,8 +19,10 @@ elif sys.argv[1:2] == ["abx2"]:
     sys.argv = sys.argv[:1]
 elif sys.argv[1:2] == ["abx3"]:
     MODULES = ["f_abx3"]
+    sys.argv = sys.argv[:1]
 elif sys.argv[1:2] == ["abx4"]:
     MODULES = ["f_abx4"]
+    sys.argv = sys.argv[:1]
 elif sys.argv[1:2] == ["abx5"]:
     MODULES = ["f_abx5"]
     sys.argv = sys.argv[:1]
