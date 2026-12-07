@@ -7,7 +7,7 @@ def build():
         chev([('16.1 일반', '4대 과정·4층·조절', '#5c940d'), ('16.2–3 입·삼킴', '침·실무율 반사', c), ('16.4 위', 'HCl·펩시노겐·점액', '#099268'), ('16.5 췌장·간', '세크레틴·CCK·담즙', '#0b7285'), ('16.6–7 소장·대장', '막효소·흡수 경로', '#2b8a3e')]) +
         grid('1.05fr 1fr',
             card('한 줄 요약', '소화계는 <b>운동·분비·소화·흡수</b>로 영양소를 몸 안으로 옮기지만 <b>농도를 조절하지는 않아</b> 들어온 대로 다 흡수한다. 내강은 <b>몸의 외부</b>(외분비), 효소는 <b>비활성형</b>으로 분비해 자가소화를 막는다. 조절은 <span class="hy">카할 세포 · 장신경계(ACh 수축, NO·VIP 이완) · 자율신경(부교감 ↑) · GI 호르몬</span>. 위는 <b>저장·HCl·유미즙</b>, 췌장은 <b>세크레틴 → NaHCO₃ · CCK → 효소</b>(지방 분해는 <b>췌장 라이페이스뿐</b>), 간의 <b>담즙염은 효소가 아닌 계면활성제</b>. 소장은 <b>분절운동 + 막효소</b>로 마무리하고, <span class="hp">탄단 = 2차 능동 → 혈액(간문맥) · 지방 = 암죽미립 → 림프</span>. 대장은 물·염 흡수와 미생물총.', 'sum big'),
-            col(card('🎯 교수님 강조 (12/3 · 12/7 녹취)', '<ol><li>"지방과 탄수화물·단백질의 <b>분해·수송 경로가 다르다</b>는 거를 알고 계시면"</li><li>"지방을 분해하는 효소는 <b>췌장에서만</b>"</li><li>간은 "<b>가장 많이 하는 건 대사</b>" · 흡수 후 <b>간문맥 → 간</b> 먼저</li><li>삼킴 = <b>실무율 반사</b>(인두기 = 기도 보호, 식도기 = 연동)</li><li>담즙은 <b>효소 아님</b> · 담낭은 제거해도 큰 문제 X · UDCA = 우루사</li><li>대장 = <b>물·전해질</b> + 미생물총(1 kg) vs 마이크로바이옴(유전체)</li></ol>', 'warn'),
+            col(card('🎯 교수님 강조 (12/3 · 12/7 녹취)', '<ol><li>"지방과 탄수화물·단백질의 <b>분해·수송 경로가 다르다</b>는 거를 알고 계시면"</li><li>"지방을 분해하는 효소는 <b>췌장에서만</b>"</li><li>간은 "<b>가장 많이 하는 건 대사</b>" · 흡수 후 <b>간문맥 → 간</b> 먼저</li><li>삼킴 = <b>실무율 반사</b>(인두기 = 기도 보호, 식도기 = 연동)</li><li>담즙은 <b>효소 아님</b> · 담낭은 제거해도 큰 문제 X · UDCA = 우루사</li><li>대장 = <b>물·전해질</b> + 미생물총(1 kg) vs 마이크로바이옴(유전체)</li><li>12/7 강의 끝 <b>정리문제 3개</b>: ① 세크레틴 ② 담즙 ③ 소장 vs 대장(답 ④) · 슬라이드 44는 생략</li></ol>', 'warn'),
                 card('💡 숫자 · 짝', '소화관 <b>4.5 m</b> · 위 pH <b>1–2</b> · 침 물 <b>99.5%</b> · 미생물 약 <b>1 kg</b><br>가스트린 = 위(G세포) · 세크레틴·CCK = <b>십이지장</b><br>벽세포 = HCl·내인자 · 주세포 = 펩시노겐<br>선방세포 = 효소 · 관세포 = NaHCO₃', 'tip'))), 'Slides 1–46')
 
     page('PART 01', '소화의 일반적 특징 — 4대 과정 · 4층 · 조절',
@@ -71,7 +71,7 @@ def build():
                     ['들어가는 법', '<b>2차 능동</b>: 포도당·갈락토스 = SGLT(Na⁺), 과당 = GLUT5, 아미노산 = Na⁺ 공동수송', '미셀 → <b>수동 확산</b> → 중성지방 재합성'],
                     ['형태', '단당류 · 아미노산', '<b>암죽미립</b>'],
                     ['가는 곳', '<b>모세혈관 → 간문맥 → 간</b>', '<b>암죽관(림프)</b> → 대정맥']]) +
-                    '<p style="margin-top:1.2mm">지용성 비타민 A·D·E·K도 지방 경로 · 물 = Na⁺를 따라 수동 · 철·Ca²⁺(비타민 D)는 <b>조절됨</b></p>', 'warn'),
+                    '<p style="margin-top:1.2mm">지용성 비타민 A·D·E·K도 지방 경로</p><p style="margin-top:.8mm;color:#868e96">※ 슬라이드 44(물·비타민·철·Ca²⁺ 흡수)는 수업에서 <b>생략</b>("내용이 많은 것 같아서 넘어가고", 12/7)</p>', 'warn'),
                 img('c16-43', '지방 흡수: 유화 → 라이페이스 → 미셀 → 암죽미립 → 암죽관', '62mm')),
             col(card('🌀 대장', '<b>결장 · 맹장 · 충수 · 직장</b> · <b>건조·저장</b>(소화 X)<br>물·염의 <b>마지막 흡수</b> → 대변 · <b>팽대 수축</b>(느린 섞기) · <b>집단 운동</b>(멀리) · 직장 팽창 → <b>배변 반사</b>', 'sum'),
                 card('🦠 미생물총 vs 마이크로바이옴', tbl(['', '뜻'], [['미생물총(microbiota)', '몸속 미생물 <b>공동체</b>(약 1 kg)'], ['마이크로바이옴', '그 미생물들의 <b>유전체</b> + 대사산물 + 환경']]) + '<p style="margin-top:1.2mm">→ <b>장–뇌 축</b>(기분·뇌 기능)</p>', 'tip'),
@@ -109,13 +109,25 @@ def build():
             ('Bile salts are enzymes that hydrolyze triglycerides into monoglycerides and fatty acids.', '담즙염은 중성지방을 모노글리세라이드와 지방산으로 가수분해하는 효소다.'),
             ('Cholecystokinin is released mainly in response to acid and stimulates pancreatic duct cells to secrete bicarbonate.', '콜레시스토키닌은 주로 산에 반응해 분비되며 췌장 관세포의 중탄산 분비를 자극한다.'),
             ('Bile is produced by the gallbladder only during meals, and bile salts are excreted in the feces without being reused.', '담즙은 식사 중에만 담낭에서 만들어지며, 담즙염은 재사용되지 않고 대변으로 배설된다.')], '①, ②',
-           W('① ✔ 세크레틴 = 산 → NaHCO₃', '② ✔ "지방 분해 효소는 췌장에서만"', '③ ✗ 담즙염은 <b>효소가 아니다</b>(유화·미셀)', '④ ✗ CCK = <b>지방</b> → <b>선방세포 효소</b>', '⑤ ✗ 담즙은 <b>간</b>이 <b>계속</b> 만들고 담낭은 저장, <b>장간 순환</b>으로 대부분 재사용'), pick=2, stars=2, prof=True),
+           W('① ✔ 세크레틴 = 산 → NaHCO₃ — <b>12/7 정리문제 ①</b>', '② ✔ "지방 분해 효소는 췌장에서만" — <b>12/7 정리문제 ①·②</b>', '③ ✗ 담즙염은 <b>효소가 아니다</b>(유화·미셀) — 정리문제 ②', '④ ✗ CCK = <b>지방</b> → <b>선방세포 효소</b> — 정리문제 ①의 "4번은 CCK에 대한 설명"', '⑤ ✗ 담즙은 <b>간</b>이 <b>계속</b> 만들고 담낭은 저장, <b>장간 순환</b>으로 대부분 재사용'), pick=2, stars=2, prof=True),
         TF([('Nutrients absorbed into the digestive capillaries pass through the hepatic portal vein to the liver before entering the general circulation.', '소화관 모세혈관으로 흡수된 영양소는 체순환에 들어가기 전에 간문맥을 거쳐 간으로 간다.'),
             ('The liver receives blood from both the hepatic artery and the hepatic portal vein.', '간은 간동맥과 간문맥 두 곳에서 혈액을 받는다.'),
             ('Removal of the gallbladder abolishes bile production, so fat digestion becomes impossible.', '담낭을 제거하면 담즙 생성이 없어져 지방 소화가 불가능해진다.'),
             ('Bile salts, together with lecithin and cholesterol, form micelles that carry monoglycerides and fatty acids to the absorptive surface.', '담즙염은 레시틴, 콜레스테롤과 함께 미셀을 만들어 모노글리세라이드와 지방산을 흡수 표면까지 운반한다.'),
             ('The liver secretes thrombopoietin and synthesizes plasma proteins.', '간은 트롬보포이에틴을 분비하고 혈장 단백질을 합성한다.')],
            'T T F T T', W('(3) ✗ 담즙은 <b>간</b>이 만듦 — 담낭은 저장만, "제거해도 큰 기능 문제 없음"(12/7)'), stars=2), cols=2)
+
+    qpage('PART 03', '간의 혈류 · 기능 ③',
+        FQ('c16-34-q', 'The figure shows the blood supply of the liver. Identify the vessels labeled <b>A</b> to <b>E</b>.', '그림은 간의 혈액 공급이다. A~E의 이름을 쓰시오.',
+           [('A', '간정맥 Hepatic vein'), ('B', '간 굴모세혈관 Liver sinusoids'), ('C', '간동맥 Hepatic artery'), ('D', '간문맥 Hepatic portal vein'), ('E', '소화관 모세혈관 Digestive capillaries')],
+           W('흐름: E(소화관 모세혈관) → <b>D(간문맥)</b> + C(간동맥, O₂) → B(굴모세혈관) → A(간정맥) → 하대정맥', '흡수된 영양소·약물은 체순환 전에 <b>간 먼저</b> → 약대: 초회통과 효과') + K('간문맥 = 소화관 정맥혈', '간동맥 = O₂', '간정맥 = 나가는 길'), stars=3, h='64mm'),
+        MC('Which TWO statements about the liver are correct? <b>(Choose two.)</b>', '간에 대한 설명으로 옳은 것 두 개는?',
+           [('Metabolic processing of absorbed nutrients is the liver\'s most extensive function, and venous blood from the digestive tract reaches the liver through the hepatic portal vein.', '흡수된 영양소의 대사 처리가 간의 가장 큰 기능이며, 소화관의 정맥혈은 간문맥을 통해 간에 도달한다.'),
+            ('The liver detoxifies foreign compounds such as drugs, synthesizes plasma proteins and secretes thrombopoietin, which stimulates platelet production.', '간은 약물 같은 외래 물질을 해독하고, 혈장 단백질을 합성하며, 혈소판 생성을 자극하는 트롬보포이에틴을 분비한다.'),
+            ('The hepatic artery carries nutrient-rich venous blood from the intestine, while the hepatic portal vein supplies most of the liver\'s oxygen.', '간동맥은 장에서 오는 영양소가 풍부한 정맥혈을 운반하고, 간문맥은 간 산소의 대부분을 공급한다.'),
+            ('Blood leaves the liver through the hepatic portal vein and returns directly to the small intestine.', '혈액은 간문맥을 통해 간을 떠나 곧바로 소장으로 돌아간다.'),
+            ('The liver secretes pancreatic lipase into the duodenum, which is why fat cannot be digested after liver disease.', '간은 췌장 라이페이스를 십이지장으로 분비하므로, 간 질환 후에는 지방을 소화할 수 없다.')], '①, ②',
+           W('① ✔ "가장 많이 하는 건 대사"(12/7)', '② ✔ 해독 · 혈장 단백질 · TPO', '③ ✗ 반대 — 간동맥 = <b>O₂</b>, 간문맥 = <b>소화관에서 흡수한 것</b>', '④ ✗ 나가는 길은 <b>간정맥</b> → 하대정맥', '⑤ ✗ 라이페이스는 <b>췌장</b>, 간은 <b>담즙염</b>'), pick=2, stars=2, prof=True), cols=2)
 
     qpage('PART 04', '소장 · 흡수 · 대장 ④',
         MC('Which TWO statements about digestion and absorption in the small and large intestines are correct? <b>(Choose two.)</b>', '소장과 대장의 소화·흡수에 대한 설명으로 옳은 것 두 개는?',
@@ -124,13 +136,13 @@ def build():
             ('The small intestine secretes a juice rich in digestive enzymes, which completes carbohydrate and protein digestion in the lumen.', '소장은 소화효소가 풍부한 액을 분비해 내강에서 탄수화물과 단백질 소화를 완료한다.'),
             ('Fructose is absorbed together with Na⁺ through SGLT, in the same way as glucose.', '과당은 포도당과 같은 방식으로 SGLT를 통해 Na⁺와 함께 흡수된다.'),
             ('The large intestine is the main site of nutrient digestion and absorption, while the small intestine mainly dries and stores feces.', '대장은 영양소 소화와 흡수의 주된 장소이고, 소장은 주로 대변을 말리고 저장한다.')], '①, ②',
-           W('① ✔ 탄단 = 2차 능동 → 혈액', '② ✔ 지방 = 암죽미립 → 림프 — "경로가 다르다"(12/7 강조)', '③ ✗ 소장 분비액엔 <b>효소 없음</b> — 효소는 <b>미세융모 막</b>', '④ ✗ 과당 = <b>GLUT5</b> 촉진 확산', '⑤ ✗ 반대 — 대장 = <b>물·전해질</b> 흡수, 건조·저장(12/7 요약 문제 ④)'), pick=2, stars=3, prof=True),
+           W('① ✔ 탄단 = 2차 능동 → 혈액', '② ✔ 지방 = 암죽미립 → 림프 — "경로가 다르다"(12/7 강조)', '③ ✗ 소장 분비액엔 <b>효소 없음</b> — 효소는 <b>미세융모 막</b>', '④ ✗ 과당 = <b>GLUT5</b> 촉진 확산', '⑤ ✗ 반대 — 대장 = <b>물·전해질</b> 흡수, 건조·저장 — <b>12/7 정리문제 ③(정답 ④)</b>'), pick=2, stars=3, prof=True),
         TF([('Segmentation, the primary motility of the small intestine, consists of alternating ringlike contractions of circular smooth muscle that mix the chyme and expose it to the absorptive surface.', '소장의 주된 운동인 분절운동은 환상 평활근이 고리 모양으로 번갈아 수축하는 것으로, 유미즙을 섞어 흡수 표면에 노출시킨다.'),
             ('Enteropeptidase on the microvilli activates pancreatic trypsinogen to trypsin.', '미세융모의 엔테로펩티데이스는 췌장의 트립시노겐을 트립신으로 활성화한다.'),
             ('Fat-soluble vitamins (A, D, E, K) are absorbed together with fat digestion products through micelles.', '지용성 비타민(A, D, E, K)은 지방 소화 산물과 함께 미셀을 통해 흡수된다.'),
-            ('Absorption of dietary iron and calcium is not regulated, just like that of sodium.', '식이 철과 칼슘의 흡수는 나트륨처럼 조절되지 않는다.'),
+            ('Chylomicrons enter the blood capillaries of the villi and reach the liver first through the hepatic portal vein.', '암죽미립은 융모의 혈관 모세혈관으로 들어가 간문맥을 거쳐 간에 먼저 도달한다.'),
             ('The microbiota is the community of microbes living with humans, whereas the microbiome refers to their collective genomes and environment.', '미생물총은 사람과 함께 사는 미생물 공동체이고, 마이크로바이옴은 그들의 유전체 전체와 환경을 가리킨다.')],
-           'T T T F T', W('(4) ✗ 철(트랜스페린·페리틴)과 Ca²⁺(비타민 D)는 흡수가 <b>조절된다</b>'), stars=2), cols=2)
+           'T T T F T', W('(4) ✗ 암죽미립은 너무 커서 <b>암죽관(림프)</b>으로 → 대정맥 — 간문맥을 거치지 않음("경로가 다르다", 12/7)'), stars=2), cols=2)
 
     qpage('PART 01–04', '서술형',
         ES('Explain how the secretion of the pancreas is regulated by secretin and cholecystokinin (CCK), and describe how bile salts and pancreatic lipase work together in fat digestion.', '세크레틴과 콜레시스토키닌(CCK)이 췌장 분비를 어떻게 조절하는지 설명하고, 지방 소화에서 담즙염과 췌장 라이페이스가 어떻게 함께 작용하는지 서술하시오.',
