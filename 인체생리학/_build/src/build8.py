@@ -15,7 +15,7 @@ for i, p in enumerate(lib.PAGES):
     starts.setdefault(p['ch'] if p['ch'] else (99 if i > 2 else 0), i + 2)
 import front8
 cover = front8.cover(starts)
-css = open(os.path.join(D, 'style.css'), encoding='utf-8').read()
+css = open(os.path.join(D, 'style.css'), encoding='utf-8').read() + 'td:first-child{word-break:keep-all}'
 secs = [cover]
 # Q 번호를 장마다 1부터 다시 매기기 + 장별 용어 풀이 자동 적용
 import re as _r
