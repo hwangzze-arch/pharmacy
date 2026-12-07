@@ -31,13 +31,13 @@ cover = dict(t="r", cls="cover2", html=f"""
 <div class="cv-left"><div class="cv-k">PHAR · PHARMACEUTICAL ANALYSIS II · 기말고사 대비 노트</div>
 <svg class="cv-h" width="420" height="150" viewBox="0 0 420 150"><defs><linearGradient id="cvg" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#c2410c"/><stop offset="1" stop-color="#5b3fd6"/></linearGradient></defs><text fill="#4a2fc4" font-size="40" font-weight="800" font-family="Pretendard"><tspan x="0" y="38">의약품분석학 II</tspan><tspan x="0" y="85">기말고사 통합</tspan><tspan x="0" y="132">마스터 노트</tspan></text></svg>
 <div class="cv-flow">PART 1–4 질량분석법 (Lecture 5) → PART 5 크로마토그래피 기초 (Lecture 6) → PART 6 GC (Lecture 7) → PART 7 HPLC (Lecture 8)</div>
-<div class="cv-chips"><span class="cv-chip">상세요약 · 개념 {{NC}}</span><span class="cv-chip">문제 {{NQ}} (다답형·서술·계산·빈칸)</span><span class="cv-chip">족보 14주제 문항화</span><span class="cv-chip">수업 녹음 6회 + 녹화 강의 반영</span><span class="cv-chip">혼동 쌍·숫자 카드</span></div>
+<div class="cv-chips"><span class="cv-chip">상세요약 · 개념 {{NC}}</span><span class="cv-chip">문제 {{NQ}} (다답형·서술·계산·빈칸)</span><span class="cv-chip">족보 16주제 문항화</span><span class="cv-chip">수업 녹음 6회 + 녹화 강의 반영</span><span class="cv-chip">혼동 쌍·숫자 카드</span></div>
 <div class="cv-txt"><span class="r">중간고사 실제 출제 = 모의고사와 결은 같고 한 단계 더 어렵게</span> → 이 노트의 객관식은 대부분 <b>다답형(모두 고르기)</b>.<br>
 각 개념은 <b>💡 핵심 → 📖 설명 → 📐 공식 → ✍️ 예제 → 🧠 한 줄</b>, 바로 뒤에 그 개념의 문제(왼쪽 문제·풀이칸, 오른쪽 정답·해설).<br>
 🗣️ = 수업 녹음에서 교수님이 한 말, <span class="tag j">족보</span> = 작년 기말 복기에 나온 주제.</div>
 <div class="cv-stats">
 <div class="cv-st"><b>156</b><span>슬라이드<br>Lecture 5–8</span></div>
-<div class="cv-st"><b>14</b><span>족보 주제<br>전부 문항화</span></div>
+<div class="cv-st"><b>16</b><span>족보 주제<br>전부 문항화</span></div>
 <div class="cv-st"><b>7</b><span>녹음·녹화 강의<br>강조점 반영</span></div>
 <div class="cv-st"><b>39</b><span>중간 실제 문항<br>33 · 4 · 2</span></div></div></div>
 <div class="cv-toc"><div class="t">CONTENTS</div>

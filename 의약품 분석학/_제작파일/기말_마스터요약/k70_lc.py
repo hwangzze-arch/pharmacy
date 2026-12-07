@@ -39,7 +39,7 @@ detail="""<table class="t imp"><tr><th>입자↓ 하면</th><th>이유</th></tr>
 <tr><td><b>UHPLC = UPLC</b></td><td><b>~1,000 bar</b> (100 MPa)</td><td><b>1.5–2.0 μm</b></td></tr>
 <tr><td>1 μm 가정</td><td>~2,300 bar → 🗣️ “버틸 수 있는 시스템은 없어”</td><td></td></tr></table>
 <p><span class="tag j">족보</span> 2025-2 기말 주관식 “<b>반딤터로 입자 작은 칼럼 장점·문제</b>” → {REF:q-vd-sa}</p>""",
-formula="""<span class="fx">N ≈ L/H ≈ 3000·L(cm) / d_p(μm)</span> (최적 유속) &nbsp; <span class="fx">P = f·u_x·η·L / (r²·d_p²)</span>""",
+formula="""<span class="fx">N ≈ L/H ≈ 3000·L(cm) / d_p(μm)</span> (최적 유속) &nbsp; <span class="fx">P = f·u·η·L / (r²·d_p²)</span> (슬라이드 10)<br>📝 분모에 r²가 있으려면 u는 <b>부피 유속</b>으로 보는 게 물리적으로 맞아(선속도면 r² 없음). 🗣️ “외울 필요 없고요” → <b>방향성</b>만: d_p↓(제곱) · L↑ · 유속↑ · η↑ · 내경↓ → P↑""",
 side=[("img","L8-07","원본 슬라이드 7 — 4 μm vs 1.7 μm: 같은 시료, 같은 선속도"),
 ("img","L8-08","원본 슬라이드 8 — 입자 크기별 van Deemter: 작을수록 낮고 평평"),
 ("trap","“입자를 절반으로 하면 압력은 2배” → <b>X</b>(4배, d_p²). “입자↓ 하면 최적 유속이 느려진다” → <b>X</b>(빨라짐). “UHPLC는 입자가 커서 압력이 낮다” → <b>X</b>.")],
