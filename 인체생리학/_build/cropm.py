@@ -1,7 +1,7 @@
 """기말 통합모의고사용 그림 각주(마스터에 없는 새 그림 4개). crop16.py와 같은 방식.
 사용: 슬라이드를 220dpi PNG로 렌더한 폴더를 주고 python3 cropm.py 폴더
   pdftoppm -r 220 -png -f 9 -l 9 "Chapter 13_…pdf" 폴더/c13   (c13-09.png)
-  c14-10.png(Ch14 10쪽) · c9-08.png(Ch9 8쪽) · c16-25.png(Ch16 25쪽)"""
+  c14-10.png(Ch14 10쪽) · c9-08.png(Ch9 8쪽) · c16-25.png(Ch16 25쪽) · c10-36.png(Ch10,11 36쪽)"""
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
 HI = sys.argv[1] if len(sys.argv) > 1 else 'hi'
@@ -34,6 +34,12 @@ L = [C(b) + (t,) for b, t in zip(m, 'ABCDEFGH')]
 L[0] = (m[0][2] - 30, L[0][1] + 10, 'A')
 Q['m16-25-q'] = ('c16-25', (1440, 760, 2180, 1500), m + [(1440, 1190, 1462, 1310, 'w')], L)
 
+# 10장 MAP 결정 요인 총정리 (슬라이드 36, "그림 정도는 드리고 해석을 하라고") — 상자 안 글자를 상자 색으로 지움
+mk = [((270, 240, 345, 282), (349, 290)), ((140, 358, 210, 397), (130, 356)), ((400, 358, 480, 397), (393, 356)), ((405, 478, 475, 518), (400, 469)),
+      ((765, 232, 850, 287), (760, 229)), ((645, 358, 728, 397), (639, 356)), ((270, 610, 348, 650), (259, 601)), ((868, 608, 978, 652), (870, 600))]
+m = [tuple(v * 2 for v in b) + (tuple(v * 2 for v in pt),) for b, pt in mk]
+Q['m10-36-q'] = ('c10-36', (180, 250, 2010, 1600), m, [C(b) + (t,) for b, t in zip(m, 'ABCDEFGH')])
+
 def badge(d, x, y, t, r=30):
     d.ellipse((x - r, y - r, x + r, y + r), fill='#1d2747', outline='white', width=5)
     d.text((x, y), t, fill='white', font=FONT, anchor='mm')
@@ -41,7 +47,9 @@ def badge(d, x, y, t, r=30):
 for k, (src, box, masks, labels) in Q.items():
     im = Image.open(os.path.join(HI, src + '.png')).convert('RGB'); d = ImageDraw.Draw(im)
     for mk in masks:
-        if len(mk) == 5:
+        if len(mk) == 5 and isinstance(mk[4], tuple):
+            c = im.getpixel(mk[4])
+        elif len(mk) == 5:
             c = (255, 255, 255)
         else:
             cs = [im.getpixel((x, y)) for x, y in ((mk[0] - 4, mk[1] - 4), (mk[2] + 4, mk[1] - 4), (mk[0] - 4, mk[3] + 4), (mk[2] + 4, mk[3] + 4))]
