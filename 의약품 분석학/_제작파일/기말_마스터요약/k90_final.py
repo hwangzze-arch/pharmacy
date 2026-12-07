@@ -194,7 +194,7 @@ lcf = dict(t="r", html=f"""
 감도·선택성·구조 최고 → <b>MS</b><br>
 <b>기울기 ×: ECD, RI</b></div>
 <div class="card"><div class="ct">🔢 숫자 · 공식</div>
-N ≈ 3000·L(cm)/d_p(μm) · P ∝ u·η·L/(r²·d_p²)<br>
+N ≈ 3000·L(cm)/d_p(μm) · P ∝ u·η·L/(r²·d_p²) (u = 부피 유속, 방향성만)<br>
 HPLC 70–400 bar (학부 400) · UHPLC ~1,000 bar · 1.5–2.0 μm<br>
 4 μm N ≈ 2,000 vs 1.7 μm N ≈ 7,500 · 1 μm면 ~2,300 bar<br>
 칼럼 1–5 mm × 2–30 cm · 예: 4.6 × 250 mm 5 μm ODS<br>
