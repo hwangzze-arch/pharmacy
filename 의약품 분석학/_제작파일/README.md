@@ -30,6 +30,7 @@ NODE_PATH=$(npm root -g) node render.js "$PWD/out.pdf"
 물리약학 「중간고사 모의고사 객관식35OX15」·「문제 풀이」와 같은 디자인(A4 가로, 문제지 2단 → 빠른 정답표 → 3문제씩 사고의 흐름 해설).
 - `xd.py` — 공용 디자인(CSS)·문제 카드·사고의 흐름(👀단서 🤔질문 💡연결 🧮계산 🔍함정 체크 ✅결론)·자동 페이지 나눔
 - `exam.py` — 모의고사(객관식 `MC` 35 · `OX` 15 · 주관식 `SA` 9). 정답 위치 `POS`(①–⑤ 각 7개)
+- `final_exam.py` — **기말 모의고사**(Lecture 5–8, IR 제외): 중간고사 실제 형식 그대로 객관식 33(단답형 15 + 다답형 18, “모두 고르시오”는 정답 1–4개 — 정답 1개짜리 함정 포함) + 단답 4 + 서술 2 = 39문항. 단답형 정답 위치 `POS`(①–⑤ 각 3개), 다답형은 `m`에 정답 번호. 서술형 = SIM/EIC/SRM 차이·S/N 이유, 순상/역상 차이 + 실라놀 tailing 이유. 결과 `의약품분석학II_기말고사 모의고사(객관식33·단답4·서술2).pdf` (23쪽: 문제지 → 정답표 → 해설). 실행: `python3 final_exam.py` → `node render.js "$PWD/final_exam.html" "$PWD/final_exam.pdf" "$PWD/paginate.js"`
 - `book.py` — 문제 풀이: 1쪽 한 장 정리 + 마스터 요약의 모든 문제 40개와 개념 예제(`EX`)를 사고의 흐름으로 변환
 - 실행: `python3 exam.py && python3 book.py`, 그다음 `NODE_PATH=$(npm root -g) node render.js "$PWD/exam.html" "$PWD/exam.pdf" "$PWD/paginate.js"` (book도 같은 방식)
 
