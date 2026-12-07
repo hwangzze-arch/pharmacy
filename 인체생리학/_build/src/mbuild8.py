@@ -119,7 +119,7 @@ xpages('해설 IV', '정답·해설 단어 박스 빈칸', by('box'), 4, 2)
 xpages('해설 V', '정답·해설 서술형', by('es'), 2, 2)
 
 ai = [i for i, p in enumerate(PAGES) if 'ANSWER KEY' in p['html'] or '해설' in p['html'].split('class="pt"')[0]]
-new = annotate.annotate_chapter([PAGES[i]['html'] for i in ai], 0)
+new = annotate.annotate_chapter([PAGES[i]['html'] for i in ai], 'F8')
 for i, h in zip(ai, new):
     PAGES[i]['html'] = h
 

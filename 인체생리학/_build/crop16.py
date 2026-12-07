@@ -7,9 +7,9 @@ HI = sys.argv[1] if len(sys.argv) > 1 else 'hi'
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fig')
 FONT = ImageFont.truetype(os.path.expanduser('~/.fonts/Pretendard-ExtraBold.ttf'), 40)
 B = {  # 요약 페이지용
-     'c16-12': (.15, .18, .85, .88), 'c16-15': (.2, .12, .78, 1), 'c16-26': (0, .12, 1, .98), 'c16-28': (0, .12, .58, 1),
-     'c16-31': (0, .12, .72, 1), 'c16-34': (.15, .12, .85, 1), 'c16-35': (.6, .12, 1, .98), 'c16-39': (0, .12, 1, .98),
-     'c16-40': (.75, .12, 1, .98), 'c16-41': (0, .25, 1, .85), 'c16-43': (.2, .12, .85, 1)}
+     'c16-12': (.15, .18, .85, .88), 'c16-15': (0.18, 0.135, 0.82, 0.975), 'c16-26': (0, 0.135, 1, 0.975), 'c16-28': (0, 0.135, 0.567, 0.975),
+     'c16-31': (0, 0.14, 0.695, 0.95), 'c16-34': (0.15, 0.135, 0.85, 0.975), 'c16-35': (0.55, 0.135, 0.995, 0.43), 'c16-39': (0, 0.135, 1, 0.975),
+     'c16-40': (0.75, 0.135, 1, 0.975), 'c16-41': (0, .25, 1, .85), 'c16-43': (0.24, 0.18, 0.77, 0.975)}
 Q = {
  'c16-12-q': ('c16-12', (330, 300, 1870, 1450),
    [(405, 668, 500, 712), (405, 836, 552, 880), (1345, 598, 1625, 644), (1395, 660, 1625, 706), (1410, 1156, 1660, 1200), (1410, 1244, 1690, 1290)],
@@ -27,6 +27,11 @@ for k, b in B.items():
     im = Image.open(os.path.join(HI, k + '.png')).convert('RGB'); W, H = im.size
     if b[2] <= 1:
         b = (int(b[0] * W), int(b[1] * H), int(b[2] * W), int(b[3] * H))
+    if k == 'c16-31':  # 오른쪽 본문 글머리표 지우기
+        ImageDraw.Draw(im).rectangle((int(.672 * W), 0, W, int(.40 * H)), fill='white')
+        ImageDraw.Draw(im).rectangle((int(.705 * W) - 30, int(.40 * H), W, H), fill='white')
+        ImageDraw.Draw(im).rectangle((int(.672 * W), int(.70 * H), W, H), fill='white')
+        ImageDraw.Draw(im).rectangle((int(.672 * W), int(.44 * H), W, int(.487 * H)), fill='white')
     im.crop(b).save(os.path.join(OUT, k + '.jpg'), quality=84)
 for k, (src, box, masks, labels) in Q.items():
     im = Image.open(os.path.join(HI, src + '.png')).convert('RGB'); d = ImageDraw.Draw(im)
