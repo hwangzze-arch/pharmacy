@@ -8,6 +8,7 @@ import core
 
 MODS = [("f_virus", "바이러스"), ("f_abx1", "항생제 1편"), ("f_abx2", "항생제 2편"), ("f_abx3", "항생제 3편"),
         ("f_abx4", "항생제 4편"), ("f_abx5", "항생제 5편"), ("f_euk", "진핵 미생물")]
+SHORT = {"f_virus": "바이러스", "f_abx1": "1편", "f_abx2": "2편", "f_abx3": "3편", "f_abx4": "4편", "f_abx5": "5편", "f_euk": "진핵"}
 
 # (모듈, 세트, 문항): (이유, 근거)
 MUST = {
@@ -50,7 +51,7 @@ CSS_EXTRA = """
 .bookcover .sub{font-size:20px;color:#333;margin-bottom:6mm}
 .bookcover table{font-size:13px}
 .bookcover .t th{background:#7a1fb0;color:#fff}
-.mustlist td,.mustlist th{font-size:11.5px;padding:1.1mm 1.6mm}
+.mustlist td,.mustlist th{font-size:14px;padding:1.6mm 2mm;line-height:1.35}
 """
 
 all_q, all_a, info = [], [], []
@@ -64,9 +65,11 @@ for mod, label in MODS:
     assert len(probs) == len(anss) == len(sets), (mod, len(probs), len(anss), len(sets))
     for si, (hp, ha, s) in enumerate(zip(probs, anss, sets), 1):
         musts = [qi for qi in range(1, len(s["qs"]) + 1) if (mod, si, qi) in MUST]
-        tag = f" · 꼭 {len(musts)}" if musts else ""
-        hp = hp.replace(f'class="kicker">세트 {si}</div>', f'class="kicker">{label} · 세트 {si}{tag}</div>', 1)
-        ha = ha.replace(f'class="kicker">세트 {si} 해설</div>', f'class="kicker">{label} · 세트 {si} 해설</div>', 1)
+        sh = SHORT[mod]
+        hp = hp.replace(f'class="kicker">세트 {si}</div>', f'class="kicker">{sh}·{si}</div>', 1)
+        ha = ha.replace(f'class="kicker">세트 {si} 해설</div>', f'class="kicker">{sh}·{si} 해설</div>', 1)
+        if musts:
+            hp = re.sub(r'(<h2>)(.*?)(</h2>)', lambda mm: f'{mm.group(1)}{mm.group(2)} <span class="must">꼭 {len(musts)}</span>{mm.group(3)}', hp, 1)
         for qi in musts:
             a = f'<div class="setitem"><div class="setq"><span class="num">{qi}.</span>'
             assert hp.count(a) == 1, (mod, si, qi)
@@ -86,7 +89,7 @@ for idx, (mod, label, si, s) in enumerate(info):
             why, src = MUST[(mod, si, qi)]
             qt = re.sub(r"<[^>]+>", "", q["q"]).replace("★ ", "")
             must_rows.append((idx, label, f"세트 {si}-{qi}", qt, why, src))
-PER = 11
+PER = 8
 chunks = [must_rows[i:i + PER] for i in range(0, len(must_rows), PER)]
 n_front = 1 + len(chunks)
 q_start = n_front + 1
@@ -102,12 +105,24 @@ for mod, label in MODS:
                    sum(1 for r in must_rows if info[r[0]][0] == mod), q_start + ss[0][0], a_start + ss[0][0]))
 toc_rows = "".join(f"<tr><td><b>{l}</b></td><td>{ns}세트 · {nqq}문항</td><td>{nm}</td><td>{p}쪽</td><td>{a}쪽</td></tr>"
                    for l, ns, nqq, nm, p, a in by_mod)
-pages.append(f'''<section class="page bookcover"><div class="k">PHAR · MEDICAL MICROBIOLOGY · 기말고사 12/11(금) 17시 · 217호</div>
-<h1>문제만 <span>통합본</span></h1>
-<div class="sub">각 편 세트 문제 {len(info)}세트 · {nq}문항 — <b>문제 먼저</b>, 해설은 뒤({a_start}쪽~) · <span class="must">꼭</span> = 교수님이 시험·국시 출제를 직접 말한 문항 {len(must_rows)}개</div>
-<table class="t"><thead><tr><th>편</th><th>분량</th><th>꼭</th><th>문제</th><th>해설</th></tr></thead><tbody>{toc_rows}</tbody></table>
-<p style="margin-top:4mm;font-size:13px">문항은 각 편 PDF와 <b>똑같다</b>(새로 쓰지 않음). 1회독: 전부 풀기 → 2회독: 틀린 것 + <span class="must">꼭</span> 문항 → 시험 직전: <span class="must">꼭</span> 문항만.</p>
-</section>''')
+from bookcover import cover2v
+_toc = [(str(i), f"{l} · {ns}세트 {nqq}문항", f"꼭 {nm}", str(p)) for i, (l, ns, nqq, nm, p, a) in enumerate(by_mod, 1)]
+_toc = [("★", f"꼭 풀 문제 목록 · {len(must_rows)}문항", "Must-do", "2")] + _toc + [("✓", "정답 · 해설 (세트 순서 동일)", "Answers", str(a_start))]
+pages.append(cover2v(
+    "기말 대비", "문제만 통합본", "각 편 세트 그대로 · 해설은 뒤에",
+    "바이러스 → 항생제 1~5편 → 진핵 미생물",
+    [f"{len(info)}세트 · {nq}문항", f"꼭 {len(must_rows)}문항", "구조 20지선다 포함", "해설 {}쪽~".format(a_start)],
+    ['<span class="r">문항은 각 편 PDF와 똑같음</span>(새로 쓰지 않음) · 시험 <b>12/11(금) 17시, 217호</b>.',
+     '<span class="must">꼭</span> = 교수님이 녹취에서 "시험·국시에 나온다/알아야 한다"고 직접 말한 문항만.',
+     "1회독: 전부 풀기 → 2회독: 틀린 것 + 꼭 → 시험 직전: 꼭만.",
+     "목록 쪽에 꼭 문항의 이유 · 녹취 근거 · 쪽수."],
+    _toc,
+    [(len(info), "세트<br>7개 편"), (nq, "문항<br>문제 먼저"), (len(must_rows), "꼭 문항<br>녹취 근거"), ("12/11", "시험<br>금 17시")],
+    [("구조 20지선다", "항녹농균(1편) · 세파마이신(2편) · 카바페넴(3편) · 폴리엔(5편)"),
+     ("정균 20지선다", "STT LCM + 스펙티노마이신 (4편)"),
+     ("★ 국시 단골", "인터컬레이션 · 결핵 HRZE · 생산균 속 이름"),
+     ("진핵 · 바이러스", "말라리아 · 타미플루 · 신규 항인플루엔자제")],
+    "출처: 각 편 학습자료(f_virus · f_abx1~5 · f_euk) 세트 그대로 · 꼭 근거: 녹취록 수업3~16", t2_size=80))
 for ci, ch in enumerate(chunks, 1):
     rows = "".join(f"<tr><td>{l}</td><td><b>{w}</b></td><td>{qt}</td><td>{why}</td><td>{src}</td><td>{q_start + idx}</td></tr>"
                    for idx, l, w, qt, why, src in ch)
