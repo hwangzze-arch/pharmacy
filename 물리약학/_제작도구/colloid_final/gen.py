@@ -33,7 +33,7 @@ def dlvo(w=230, h=150, c='#c4501f', pale=False):
             f'<text x="{x1}" y="{ym + 13}" font-size="10.5" text-anchor="end">입자 간 거리</text><text x="{x0 - 4}" y="{y0 + 9}" font-size="10.5" text-anchor="end">E</text>'
             f'<path d="{P(VR)}" fill="none" stroke="#999" stroke-width="1.4" stroke-dasharray="4 3"/>'
             f'<path d="{P(VA)}" fill="none" stroke="#999" stroke-width="1.4" stroke-dasharray="2 3"/>'
-            f'<path d="{P(VT, 0.045)}" fill="none" stroke="{c}" stroke-width="2.8"/>{lab}</svg>')
+            f'<path d="{P(VT, 0.006)}" fill="none" stroke="{c}" stroke-width="2.8"/>{lab}</svg>')
 
 
 def cmc_graph(w=210, h=130):
