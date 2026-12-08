@@ -31,7 +31,7 @@ def svg(atoms, bonds, w=400, h=310, rings=(), scale=1.0, hl=()):
                 out.append(_line((p[0] + ox, p[1] + oy), (q[0] + ox, q[1] + oy)))
     for n, (x, y, lab) in atoms.items():
         if lab:
-            col = "#c0263d" if lab.startswith(("O", "N")) else "#1f4fa0" if "N" in lab else "#222"
+            col = "#c0263d" if ("O" in lab and not lab.startswith("C")) else "#222"
             if lab.startswith("N") or lab in ("N⁺",): col = "#1f4fa0"
             out.append(f'<text x="{x:.1f}" y="{y + 5:.1f}" text-anchor="middle" font-size="15" font-weight="700" fill="{col}" stroke="#fff" stroke-width="6" paint-order="stroke" font-family="Pretendard,Noto Sans KR,sans-serif">{lab}</text>')
     return f'<svg viewBox="0 0 {w} {h}" width="{w*scale:.0f}" height="{h*scale:.0f}" style="display:block;margin:6px auto">' + "".join(out) + "</svg>"

@@ -4,6 +4,7 @@ import os, sys, html as H
 from collections import Counter
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 from xd import *
+from exam_util import subfix, apply_order, single_order
 from struct_svg import acetaminophen
 
 TOPIC.clear()
@@ -50,11 +51,11 @@ dict(t="ms", title="조각화 · 질소 규칙", q=f"조각 이온과 질소 규
  o=["α-절단에서는 라디칼이 떨어지고 짝전자 이온이 남는다",
     "아세트아미노펜 [M+H]⁺ 152 → 110은 케텐(42)이 떨어진 것이다",
     "McLafferty 재배열로 생긴 이온은 짝전자 이온이다",
-    "질소를 1개 가진 화합물의 짝전자 조각 이온은 짝수 m/z에 나타난다",
+    "질소를 1개 포함하고 있는 짝전자 조각 이온은 짝수 m/z에 나타난다",
     "니페디핀 [M+H]⁺ 347 → 315는 메탄올(32)이 떨어진 것이다"],
  m=[1, 2, 4, 5],
  flow=[("보기", "③ X — McLafferty = 중성 분자(알켄) 손실 → 홀전자 이온"),
-       ("연결", "짝전자 조각은 규칙이 뒤집힘 → N 홀수면 m/z 짝수 (110 ✓)"),
+       ("연결", "짝전자 조각은 규칙이 뒤집힘 → 그 조각 안에 N이 홀수 개 남아 있으면 m/z 짝수 (110 ✓)"), ("함정 체크", "기준은 모화합물이 아니라 조각 자체에 남은 N 수 — N이 빠진 CH₃CO⁺는 m/z 43(홀수)"),
        ("계산", "152 − 110 = 42 = CH₂=C=O · 347 − 315 = 32 = CH₃OH")], one="α-절단 → 짝전자 / McLafferty → 홀전자"),
 dict(t="ms", title="동위원소 패턴 읽기", q="어떤 화합물의 분자이온 부근에서 M : M+2 : M+4 ≈ 1 : 2 : 1인 세 피크가 보였다. 이 화합물에 들어 있는 것은?",
  o=["Br 2개", "Cl 2개", "Br 1개와 Cl 1개", "Cl 1개", "S 1개"], s=1,
@@ -96,12 +97,13 @@ dict(t="msa", title="다가 이온 ②", q="분자량 M인 펩타이드의 [M+2H
  flow=[("계산", "501 = (M + 2)/2 → M = 1,000"), ("계산", "(1,000 + 3)/3 = 334.3"), ("함정 체크", "333.3 = 붙은 양성자 질량을 빼먹은 값 / 251 = 4가")], one="M 먼저 구하고 (M + n)/n"),
 dict(t="msa", title="삼중 사중극자", q=f"삼중 사중극자(QQQ)에 대한 설명으로 {ALL}",
  o=["가운데 q2는 충돌관으로, N₂·Ar과 충돌시켜 이온을 조각낸다",
-    "CID와 CAD는 같은 과정을 가리킨다",
-    "Product ion scan은 Q1을 고정하고 Q3를 스캔한다",
+    "CID와 CAD는 서로 다른 조각화 과정이다",
+    "Product ion scan은 Q1을 스캔하고 Q3를 고정한다",
     "Neutral loss scan은 Q1을 고정하고 Q3만 스캔한다",
     "Q1·q2·Q3 조합 18가지가 모두 실제 측정 모드로 쓰인다"],
- m=[1, 2, 3],
- flow=[("보기", "④ X — 중성 손실 스캔 = Q1과 Q3를 일정한 질량 차로 함께 스캔"),
+ m=[1],
+ flow=[("보기", "② X — CID(충돌 유도 해리) = CAD(충돌 활성화 해리), 같은 말"), ("보기", "③ X — Product = Q1 고정·Q3 스캔 (Q1 스캔·Q3 고정은 Precursor scan)"),
+       ("보기", "④ X — 중성 손실 스캔 = Q1과 Q3를 일정한 질량 차로 함께 스캔"),
        ("보기", "⑤ X — 3 × 2 × 3 = 18가지 중 실제로 쓰는 건 6가지"),
        ("연결", "🗣️ “적어도 탠덤 질량분석기가 뭔지, 왜 하는지 기본 이유는 알아야”")], one="Product = Q1 고정·Q3 스캔 · 18 → 6"),
 dict(t="msa", title="미량 정량 모드 고르기", q="하수 속 에티닐에스트라다이올(EE2)을 ng/L(ppt) 수준에서 다른 성분의 방해 없이 정량하려 한다. 가장 알맞은 측정 모드는?",
@@ -121,7 +123,7 @@ dict(t="ch", title="머무름 용어", q=f"크로마토그래피 용어에 대�
     "분배계수 K가 큰 성분일수록 늦게 용출된다",
     "머무름 부피 V_r는 t_r × 부피 유속이다"],
  m=[1, 2, 4, 5],
- flow=[("보기", "③ X — α = t′_r2/t′_r1 = K₂/K₁. t_r의 비는 γ(상대 머무름)"),
+ flow=[("보기", "③ X — α = t′_r2/t′_r1 = K₂/K₁. t_r의 비는 γ(보정하지 않은 상대 머무름)"),
        ("연결", "K↑ = 고정상에 오래 머묾 = 늦게 나옴")], one="α엔 t′_r, γ엔 t_r"),
 dict(t="ch", title="분리도 (바닥 폭)", q="두 성분의 t_r이 8.0 min, 9.0 min이고 바닥 폭(w)이 각각 0.40 min, 0.60 min이다. 분리도 R은?",
  o=["2.0", "1.2", "2.5", "1.7", "0.5"], s=1,
@@ -216,10 +218,10 @@ dict(t="lc", title="충전 칼럼 · 가드 칼럼", q=f"HPLC 칼럼에 대한 �
  o=["가드 칼럼은 분석 칼럼과 다른 고정상을 써야 효과가 있다",
     "LC는 이동상 확산계수가 매우 작아 개관 칼럼 대신 충전 칼럼을 쓴다",
     "가드 칼럼은 분석 칼럼 앞에서 불용물·강하게 흡착되는 성분을 걸러 칼럼을 보호한다",
-    "칼럼을 가열하면 이동상 점도가 낮아져 압력이 줄어든다",
+    "칼럼을 가열하면 이동상 점도가 높아져 압력이 커진다",
     "역압은 입자 지름에 비례하여 커진다"],
- m=[2, 3, 4],
- flow=[("보기", "① X — 같은 고정상(분석 칼럼의 축소판)"), ("보기", "⑤ X — 압력 ∝ 1/d_p² (입자가 작을수록 커짐)"),
+ m=[2, 3],
+ flow=[("보기", "① X — 같은 고정상(분석 칼럼의 축소판)"), ("보기", "④ X — 가열하면 점도↓ → 압력↓ (실온 + 10 ℃)"), ("보기", "⑤ X — 압력 ∝ 1/d_p² (입자가 작을수록 커짐)"),
        ("연결", "🗣️ LC는 충전 칼럼만 · 가열은 보통 실온 + 10 ℃")], one="가드 = 같은 고정상 · P ∝ 1/d_p²"),
 dict(t="lc", title="역상 용출 순서", q="C18 칼럼, 물/메탄올(50 : 50)로 페놀, 벤젠, 톨루엔을 분리할 때 용출 순서(먼저 → 나중)는?",
  o=["페놀 → 벤젠 → 톨루엔", "톨루엔 → 벤젠 → 페놀", "벤젠 → 페놀 → 톨루엔", "페놀 → 톨루엔 → 벤젠", "세 물질이 동시에 나온다"], s=1,
@@ -256,7 +258,10 @@ POS = [2, 4, 1, 5, 3, 3, 5, 2, 4, 1, 1, 3, 5, 2, 4, 4, 2, 5, 1]
 singles = [m for m in MC if "s" in m]
 assert len(MC) == 33 and len(singles) == len(POS) == 19
 for m, p in zip(singles, POS):
-    c = m["o"].pop(0); m["o"].insert(p - 1, c); m["m"] = [p]
+    m["m"] = [1]; apply_order(m, single_order(p))
+MPERM = [[3, 1, 5, 2, 4], [2, 5, 1, 4, 3], [4, 2, 1, 5, 3], [5, 3, 2, 1, 4], [2, 4, 5, 3, 1], [3, 5, 4, 1, 2], [1, 4, 2, 3, 5]]
+for k, m in enumerate(x for x in MC if "s" not in x):
+    apply_order(m, MPERM[k % len(MPERM)])
 for m in MC:
     m["ans"] = ", ".join(CIRC[k - 1] for k in m["m"])
 
@@ -344,5 +349,6 @@ for i, (t, ti, q, h, a, fl, one) in enumerate(ESSAY):
 stage += f'<div data-kind="해설" data-mode="rows" data-per="3">{"".join(rows[:33])}</div>'
 stage += f'<div data-kind="해설" data-mode="rows" data-per="2">{"".join(rows[33:])}</div>'
 
+stage = subfix(stage)
 open(os.path.join(D, "final_exam2.html"), "w").write(document(DOC, stage, "문제"))
 print("ok", "multi", nmulti, "pos", dict(sorted(cnt.items())))

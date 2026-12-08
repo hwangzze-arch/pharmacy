@@ -4,6 +4,7 @@ import os, sys, html as H
 from collections import Counter
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 from xd import *
+from exam_util import subfix, apply_order, single_order
 
 TOPIC.clear()
 TOPIC.update({
@@ -116,7 +117,7 @@ dict(t="msa", title="탠덤 MS 모드 고르기", q="삼중 사중극자에서 <
 # ── 크로마토그래피 기초 ──
 dict(t="ch", title="선택성 인자 α", q="t_m = 1.0 min, 성분 1의 t_r = 5.0 min, 성분 2의 t_r = 6.0 min이다. 선택성 인자 α는?",
  o=["1.25", "1.20", "5.0", "0.80", "1.00"], s=1,
- flow=[("계산", "t′_r1 = 4.0, t′_r2 = 5.0 → α = 5.0/4.0 = 1.25"), ("함정 체크", "1.20 = t_r 그대로 나눈 γ(상대 머무름)"), ("함정 체크", "5.0 = 성분 2의 k′")], one="α엔 조정 머무름 시간 t′_r"),
+ flow=[("계산", "t′_r1 = 4.0, t′_r2 = 5.0 → α = 5.0/4.0 = 1.25"), ("함정 체크", "1.20 = t_r 그대로 나눈 γ(보정하지 않은 상대 머무름)"), ("함정 체크", "5.0 = 성분 2의 k′")], one="α엔 조정 머무름 시간 t′_r"),
 dict(t="ch", title="분리도 계산", q="두 성분의 t_r이 10.0 min, 10.8 min이고 반높이 폭(w½)이 각각 0.20 min, 0.24 min이다. 분리도 R은 약?",
  o=["2.1", "3.6", "4.0", "1.3", "0.5"], s=1,
  flow=[("계산", "w½,av = 0.22 min"), ("계산", "R = 0.589 × 0.8/0.22 ≈ 2.1 → 기준선 분리(≥ 1.5)"), ("함정 체크", "3.6 = 0.589를 빼먹은 값(바닥폭 공식에 w½ 대입)")], one="w½면 0.589를 곱한다"),
@@ -259,7 +260,7 @@ POS = [3, 1, 4, 5, 2, 2, 5, 1, 3, 4, 4, 2, 5, 1, 3]
 singles = [m for m in MC if "s" in m]
 assert len(MC) == 33 and len(singles) == len(POS) == 15 and all(v == 3 for v in Counter(POS).values())
 for m, p in zip(singles, POS):
-    c = m["o"].pop(0); m["o"].insert(p - 1, c); m["m"] = [p]
+    m["m"] = [1]; apply_order(m, single_order(p))
 for m in MC:
     m["ans"] = ", ".join(CIRC[k - 1] for k in m["m"])
 
@@ -333,5 +334,6 @@ for i, (t, ti, q, h, a, fl, one) in enumerate(ESSAY):
 stage += f'<div data-kind="해설" data-mode="rows" data-per="3">{"".join(rows[:33])}</div>'
 stage += f'<div data-kind="해설" data-mode="rows" data-per="2">{"".join(rows[33:])}</div>'
 
+stage = subfix(stage)
 open(os.path.join(D, "final_exam.html"), "w").write(document(DOC, stage, "문제"))
 print("ok", "multi", nmulti, "pos", dict(sorted(cnt.items())))
