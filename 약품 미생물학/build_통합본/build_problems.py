@@ -93,7 +93,7 @@ PER = 8
 chunks = [must_rows[i:i + PER] for i in range(0, len(must_rows), PER)]
 n_front = 1 + len(chunks)
 q_start = n_front + 1
-a_start = q_start + len(all_q) + 1
+a_start = None  # 해설은 세트마다 문제 바로 뒤
 
 core_css = open(os.path.join(os.path.dirname(__file__), "style.css"), encoding="utf-8").read()
 pages = []
@@ -102,16 +102,16 @@ by_mod = []
 for mod, label in MODS:
     ss = [(i, s) for i, (m2, l2, si, s) in enumerate(info) if m2 == mod]
     by_mod.append((label, len(ss), sum(len(s["qs"]) for _, s in ss),
-                   sum(1 for r in must_rows if info[r[0]][0] == mod), q_start + ss[0][0], a_start + ss[0][0]))
+                   sum(1 for r in must_rows if info[r[0]][0] == mod), q_start + 2 * ss[0][0], None))
 toc_rows = "".join(f"<tr><td><b>{l}</b></td><td>{ns}세트 · {nqq}문항</td><td>{nm}</td><td>{p}쪽</td><td>{a}쪽</td></tr>"
                    for l, ns, nqq, nm, p, a in by_mod)
 from bookcover import cover2v
 _toc = [(str(i), f"{l} · {ns}세트 {nqq}문항", f"꼭 {nm}", str(p)) for i, (l, ns, nqq, nm, p, a) in enumerate(by_mod, 1)]
-_toc = [("★", f"꼭 풀 문제 목록 · {len(must_rows)}문항", "Must-do", "2")] + _toc + [("✓", "정답 · 해설 (세트 순서 동일)", "Answers", str(a_start))]
+_toc = [("★", f"꼭 풀 문제 목록 · {len(must_rows)}문항", "Must-do", "2")] + _toc + [("✓", "세트마다 문제 → 바로 뒤 정답·해설", "Answers", "")]
 pages.append(cover2v(
-    "기말 대비", "문제만 통합본", "각 편 세트 그대로 · 해설은 뒤에",
+    "기말 대비", "문제만 통합본", "각 편 세트 그대로 · 해설은 바로 뒤",
     "바이러스 → 항생제 1~5편 → 진핵 미생물",
-    [f"{len(info)}세트 · {nq}문항", f"꼭 {len(must_rows)}문항", "구조 20지선다 포함", "해설 {}쪽~".format(a_start)],
+    [f"{len(info)}세트 · {nq}문항", f"꼭 {len(must_rows)}문항", "구조 20지선다 포함", "세트 바로 뒤 해설"],
     ['<span class="r">문항은 각 편 PDF와 똑같음</span>(새로 쓰지 않음) · 시험 <b>12/11(금) 17시, 217호</b>.',
      '<span class="must">꼭</span> = 교수님이 녹취에서 "시험·국시에 나온다/알아야 한다"고 직접 말한 문항만.',
      "1회독: 전부 풀기 → 2회독: 틀린 것 + 꼭 → 시험 직전: 꼭만.",
@@ -124,15 +124,13 @@ pages.append(cover2v(
      ("진핵 · 바이러스", "말라리아 · 타미플루 · 신규 항인플루엔자제")],
     "출처: 각 편 학습자료(f_virus · f_abx1~5 · f_euk) 세트 그대로 · 꼭 근거: 녹취록 수업3~16", t2_size=80))
 for ci, ch in enumerate(chunks, 1):
-    rows = "".join(f"<tr><td>{l}</td><td><b>{w}</b></td><td>{qt}</td><td>{why}</td><td>{src}</td><td>{q_start + idx}</td></tr>"
+    rows = "".join(f"<tr><td>{l}</td><td><b>{w}</b></td><td>{qt}</td><td>{why}</td><td>{src}</td><td>{q_start + 2 * idx}</td></tr>"
                    for idx, l, w, qt, why, src in ch)
     pages.append(f'''<section class="page spage vr"><header class="shead"><div class="kicker">꼭 풀 문제 {ci}/{len(chunks)}</div>
 <h2>꼭 풀 문제 목록 — 녹취 근거 있는 것만</h2><div class="ssub">교수님이 "시험·국시에 나온다/알아야 한다"고 직접 말한 문항</div></header>
 <div class="sbody"><table class="t mustlist"><thead><tr><th>편</th><th>문항</th><th>문제</th><th>왜 꼭?</th><th>녹취 근거</th><th>쪽</th></tr></thead><tbody>{rows}</tbody></table></div></section>''')
-pages += all_q
-pages.append(f'''<section class="page bookcover"><div class="k">여기부터 해설</div><h1>정답 · <span>해설</span></h1>
-<div class="sub">문제 {q_start}~{q_start + len(all_q) - 1}쪽을 다 풀고 넘어오기 · 세트 순서는 문제와 같음</div></section>''')
-pages += all_a
+for _hq, _ha in zip(all_q, all_a):
+    pages += [_hq, _ha]
 
 body = "\n".join(p.replace('<section class="page', f'<section data-pn="{i + 1}" class="page', 1) for i, p in enumerate(pages))
 doc = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>약품미생물학 기말 문제만 통합본</title>
