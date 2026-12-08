@@ -6,7 +6,8 @@ TERMS = sorted(D, key=len, reverse=True)
 RX = re.compile(r'(?<![A-Za-z0-9\-])(' + '|'.join(re.escape(t) for t in TERMS) + r")(?![A-Za-z0-9\-'])")
 def _cls(tag):
     m = re.search(r'class="([^"]*)"', tag); return set(m.group(1).split()) if m else set()
-def annotate_all(html):
+def annotate_all(html, over=None):
+    over = over or {}
     toks = [t for t in TOKEN.split(html) if t != '']
     vis = ['' if t.startswith('<') else t for t in toks]
     stack = []; out = []
@@ -38,6 +39,6 @@ def annotate_all(html):
             before = (prevvis + tok[:m.start()])[-2:]
             if re.match(r"\s*[(가-힣\[]", after) or after.startswith("'s") or '(' in before:
                 continue
-            res.append(tok[last:m.end()]); res.append(f'<span class="ann">({D[m.group(1)]})</span>'); last = m.end()
+            res.append(tok[last:m.end()]); res.append(f'<span class="ann">({over.get(m.group(1), D[m.group(1)])})</span>'); last = m.end()
         res.append(tok[last:]); out.append(''.join(res))
     return ''.join(out)

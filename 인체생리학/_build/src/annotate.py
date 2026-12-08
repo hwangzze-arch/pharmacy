@@ -79,6 +79,9 @@ ABBR = [
 ]
 ABBR_CH = {  # 장마다 뜻이 다른 약어
     2: [('TCA', 'Tricarboxylic acid (cycle)', '시트르산 회로: 미토콘드리아에서 CO₂를 떼어내는 회전 반응')],
+    **{c: [('NO', 'Nitric oxide', '산화질소: 혈관 내피·장신경 등이 내는 기체 신호 → 평활근 이완·혈관 확장'),
+           ('AP', 'Action potential', '활동전위: 신경·근육 세포막의 전위가 순간 뒤집히며 퍼지는 전기 신호')]
+       for c in (8, 9, 10, 11, 13, 14, 16, 'F8')},
     5: [('TCAs', 'Tricyclic antidepressants', '삼환계 항우울제'), ('TCA', 'Tricyclic antidepressant', '삼환계 항우울제: 고리 3개짜리 오래된 항우울제')],
 }
 
@@ -112,6 +115,7 @@ EN = {
     'Convergence': '수렴', 'Divergence': '발산', 'Paracrine': '측분비', 'Autocrine': '자가분비', 'Neurohormone': '신경호르몬',
     'Signal transduction': '신호 전달', 'Cytokines': '사이토카인', 'Eicosanoids': '에이코사노이드', 'prostaglandins': '프로스타글란딘',
     'Adenylyl cyclase': '아데닐산 고리화효소', 'tyrosine kinase': '타이로신 키나아제', 'Hydrophilic': '친수성', 'Lipophilic': '친유성',
+    'Afferent arteriole': '들세동맥', 'Efferent arteriole': '날세동맥',
     'Wired': '유선', 'Wireless': '무선', 'Afferent': '구심성', 'Efferent': '원심성', 'Interneuron': '사이신경세포',
     'Astrocyte': '별아교세포', 'Oligodendrocyte': '희소돌기아교세포', 'Microglia': '미세아교세포', 'Ependymal': '뇌실막세포',
     'tripartite synapse': '삼자 시냅스', 'Meninges': '뇌막', 'Dura': '경막', 'Arachnoid': '거미막', 'Pia': '연막',
@@ -163,6 +167,9 @@ KO = {
     '수초': '축삭을 감싼 지방 절연 테이프', '시냅스': '두 뉴런이 신호를 주고받는 이음매', '시냅스 지연': '화학 신호가 틈을 건너느라 생기는 짧은 시간 지연',
     '가중': '작은 신호들이 겹쳐 더해지는 것', '재흡수': '분비한 신경전달물질을 다시 빨아들여 신호를 끄는 것',
     '2차 전령': '세포 밖 신호를 받아 세포 안에서 대신 전달하는 작은 분자', '증폭': '신호 하나가 단계마다 여러 배로 불어나는 것',
+    '산화적 인산화': '미토콘드리아가 산소를 써서 ATP를 대량으로 만드는 마지막 단계',
+    '2차 능동수송': 'ATP를 직접 쓰지 않고, Na⁺–K⁺ 펌프가 만든 Na⁺ 기울기를 타고 다른 물질을 함께 끌어올리는 수송',
+    '1차 능동수송': 'ATP를 직접 써서 비탈을 거슬러 올리는 펌프 수송',
     '인산화': '단백질에 인산을 붙여 켜거나 끄는 스위치 조작', '측분비': '바로 옆 세포에만 작용하는 국소 신호',
     '사이신경세포': '뇌·척수 안에서 정보를 이어주고 판단하는 뉴런', '교세포': '신호는 안 보내고 뉴런을 돌보는 지원 세포',
     '삼자 시냅스': '두 뉴런 + 별아교세포 셋이 함께 만드는 시냅스', '시냅스 가지치기': '안 쓰는 시냅스를 잘라내 회로를 정리하는 것',
@@ -187,7 +194,7 @@ KO = {
     '작용제': '수용체에 붙어 진짜 신호처럼 작동시키는 약', '길항제': '수용체 자리를 막아 신호를 못 오게 하는 약',
 }
 
-SKIP = {'chev', 'flow', 'pt', 'part', 'chip', 'qt', 'st', 'prof', 'e', 'ab', 'tp', 'tpart', 'foot', 'ox', 'pn', 'kw', 'cap', 'tr', 'n', 'ct'}
+SKIP = {'keys', 'chev', 'flow', 'pt', 'part', 'chip', 'qt', 'st', 'prof', 'e', 'ab', 'tp', 'tpart', 'foot', 'ox', 'pn', 'kw', 'cap', 'tr', 'n', 'ct'}
 TOKEN = re.compile(r'(<!--.*?-->|<svg.*?</svg>|<img[^>]*>|<style.*?</style>|</?[a-zA-Z][^>]*>)', re.S)
 INLINE = {'sub', 'sup', 'b', 'i', 'u', 'span', 'small', 'br'}
 HANGUL = re.compile(r'[가-힣]')
@@ -199,7 +206,9 @@ def _cls(tag):
 # 장별 풀이 덮어쓰기 — 같은 낱말도 장마다 뜻이 다름 (예: 재흡수 = 8장 신경전달물질 / 14·16장 콩팥·창자)
 _RE = '걸러지거나 분비된 물질을 다시 혈액 쪽으로 되돌려 흡수하는 것'
 _CC = '헨레고리 오름·내림 다리가 반대 방향으로 흐르며 수질 안팎의 삼투 농도 차이를 키우는 것'
-KO_CH = {c: {'재흡수': _RE} for c in (9, 10, 11, 13, 16)}
+KO_CH = {c: {'재흡수': _RE} for c in (9, 10, 11, 13)}
+KO_CH[16] = {'재흡수': '장 안으로 나온 물질(담즙염 등)을 다시 혈액 쪽으로 흡수해 되돌리는 것',
+             '삼투': '용액 농도(삼투압) — 여기서는 그 변화를 감지하는 삼투수용기'}
 KO_CH[14] = {'재흡수': _RE, '역류 증폭': _CC, '증폭': _CC}
 KO_CH['F8'] = {'재흡수': _RE, '역류 증폭': _CC, '증폭': _CC}
 
@@ -265,7 +274,7 @@ def _ann(text, abbr, en_items, ko_items, done):
             continue
         done.add(key)
         after = text[m.end():m.end() + 3]
-        if after.lstrip().startswith('('):
+        if after.lstrip().startswith('(') or text[max(0, m.start() - 1):m.start()] == '(':
             continue
         ins = f' <span class="ann">({full}, {ko})</span>'
         text = text[:m.start()] + f'<span class="t">{m.group(0)}</span>' + ins + text[m.end():]
@@ -286,7 +295,8 @@ def _ann(text, abbr, en_items, ko_items, done):
         if text[e:e + 2] == "'s":
             e += 2
         after = text[e:e + 4]
-        if '(' in after or HANGUL.search(after) or '[' in after:
+        before = text[max(0, m.start() - 2):m.start()]
+        if '(' in after or HANGUL.search(after) or '[' in after or re.fullmatch(r'[가-힣] ', before):
             text = text[:m.start()] + f'<span class="t">{text[m.start():e]}</span>' + text[e:]
             continue
         text = text[:m.start()] + f'<span class="t">{text[m.start():e]}</span> <span class="ann">({ko})</span>' + text[e:]
@@ -295,7 +305,14 @@ def _ann(text, abbr, en_items, ko_items, done):
         key = 'K:' + term
         if key in done:
             continue
-        m = _first(re.compile(r'(?<![가-힣])' + re.escape(term) + r'(?=[^가-힣]|[은는이가을를의에로와과도만으까란라처보부일])'), text)
+        guard = ''
+        for L, _ in ko_items:
+            k = L.find(term)
+            if L != term and k > 0:
+                guard += '(?<!' + re.escape(L[:k]) + ')'
+            elif L != term and k == 0:
+                guard += '(?!' + re.escape(L[len(term):]) + ')'
+        m = _first(re.compile(r'(?<![가-힣])' + guard + re.escape(term) + r'(?=[^가-힣]|[은는이가을를의에로와과도만으까란라처보부일])'), text)
         if not m:
             continue
         done.add(key)
