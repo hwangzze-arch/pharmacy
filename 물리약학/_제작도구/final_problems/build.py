@@ -10,6 +10,10 @@ from group import GROUP
 TOPIC.clear()
 TOPIC.update({'kin': ('반응속도론 · 안정성', '#4954d1'), 'surf': ('계면현상', '#0f8b78'), 'rheo': ('유동학', '#c4501f'), 'col': ('콜로이드', '#8a3ab9')})
 FLOW['검토'] = ('🧐', '#e6f5f1', '#0a6355')
+EXANS = {  # 마지막 풀이 줄만으로는 답이 반쪽인 예제
+    '반응 속도의 정의': '전체 속도 0.1/t (N₂O₅ 소멸 0.2/t · NO₂ 생성 0.4/t · O₂ 생성 0.1/t)',
+    '삼투압으로 분자량': 'M ≈ 67,500 g/mol · B ≈ 7.36×10⁻⁸',
+}
 BOOK = {'kin': '반응속도론', 'surf': '계면현상', 'rheo': '유동학', 'col': '콜로이드'}
 
 LBL_CALC = re.compile(r'(=\s*[−\d(]|[\d)]\s*[×÷/]\s*[\d(]|\d\s*[−+]\s*\d)')
@@ -58,6 +62,7 @@ for key, its, parts in extract.all_books():
         if it['kind'] == 'e':
             fl = conv_steps(it['st'])
             last = it['st'][-1][0] if isinstance(it['st'][-1], (tuple, list)) else it['st'][-1]
+            last = EXANS.get(it['ctitle'].split('—')[0].strip(), last)
             items.append(dict(t=key, part=part, src='예제', title=it['ctitle'].split('—')[0].strip() + ' 예제', q=clean(it['q']), opts=None,
                               a=clean(last), flow=fl, one=it['ctitle'].split('—')[-1].strip(), kind='ex'))
             continue
@@ -79,7 +84,7 @@ for g in GROUP:
 def chip_src(it):
     s = it['src']
     if it['kind'] == 'g':
-        col, s = '#b45309', f'조별 · {s}'
+        col, s = '#b45309', ('조별 · 토론방' if s == '조별' else f'조별 · {s}')
     elif it['kind'] == 'ex':
         col = '#7048b8'
     elif re.match(r'20\d\d', s):
@@ -106,9 +111,9 @@ crow = ''.join(
     f'<td>{min(rng[(t, False)]):02d}–{max(rng[(t, False)]):02d} · 조별 {min(rng[(t, True)]):02d}–{max(rng[(t, True)]):02d}</td></tr>' for t in TOPIC)
 REV = [
     ('반응속도론 · 안정성 · 촉매 12문항', '정답 오류 <b>없음</b>. 해설 수식도 맞음(2차 역수 표 → t½ 8 min, Q₁₀ = 3 등). 8조·4조 안정성 문항은 선지 4개. 촉매 3문항(6조·5조·3조)은 거의 같은 내용.'),
-    ('계면현상 7문항', '정답 오류 <b>없음</b>. ⚠️ 4조 OX 2번 “물과의 <b>반발력</b> 때문” — 강의는 인력(부착)이 약하다는 식으로 설명하므로 표현이 애매(출제 답 O 유지, 해설에 표시). 3조 모세관 문제는 기말 6번(cosθ 포함)과 같은 유형.'),
+    ('계면현상 7문항', '정답 · 해설 오류 <b>없음</b>. 4조 OX 2번 “물과의 반발력”은 12주차 계면현상 (1) 녹취(“클로로포름과 물은… 리펄전(반발력)이 있습니다”)와 일치, 5조 ⑤ RHLB는 계면현상 (2) 슬라이드 6과 일치. 3조 모세관 문제는 기말 6번(cosθ 포함)과 같은 유형.'),
     ('유동학 4문항', '정답 오류 <b>없음</b>. 7조 문항 하나로 기울기·항복값·이력·부풀림/스퍼·부틱소/딜레이턴트를 모두 점검 가능.'),
-    ('콜로이드 4문항', '정답 오류 <b>없음</b>. ⚠️ 8조 ④ “반대 이온 이동에 따라 전단면 위치가 변할 수 있다”는 슬라이드에 직접 근거가 없음 — 나머지 선지가 확실히 틀려 소거법으로 정답. 7조 분류 문제는 이번 기말엔 “안 냄”(12/8).'),
+    ('콜로이드 4문항', '정답 · 해설 오류 <b>없음</b>. 8조 ④ “반대 이온의 이동에 따라 전단면의 위치가 변할 수 있다”는 계면현상 (2) 슬라이드 18 원문 그대로. 7조 분류 문제는 이번 기말엔 “안 냄”(12/8).'),
 ]
 rev = ''.join(f'<tr><td style="font-weight:700;white-space:nowrap">{a}</td><td>{b}</td></tr>' for a, b in REV)
 TAB = 'border-collapse:collapse;width:100%;font-size:.95em'
@@ -124,7 +129,7 @@ summary = f'''<div data-kind="안내" data-title="물리약학 기말 범위 —
 <li>최종 요약본(반응속도론 · 계면현상 · 유동학 · 콜로이드)의 문제와 ✍️ 예제를 <b>하나도 빼지 않고</b> 옮겼어.</li>
 <li>조별 문제는 학생 이름을 빼고 조 번호만 남겼고, 🧐 검토 줄에 강의 자료와 대조한 결과를 적었어.</li></ul>
 <div class="bar" style="background:#b42318"><span class="lb">⚠️ 기말</span>12/15(화) 16:00 · 계산기 금지 · 객관식 20 + OX 20(맞 +1 · 틀 −1 · 비움 0)</div></div>
-<div><div class="sec">조별 출제 문제 검토 결과 <span>정답이 틀린 문항은 없음 · 애매한 표현 2곳 표시</span></div>
+<div><div class="sec">조별 출제 문제 검토 결과 <span>27문항 모두 강의 녹취 · 슬라이드와 대조 — 정답 · 해설 오류 없음</span></div>
 <table class="tb" style="{TAB}">{rev}</table></div></div></div>'''
 
 stage = summary + f'<div data-kind="문제" data-mode="rows" data-per="3">{"".join(rows)}</div>'
