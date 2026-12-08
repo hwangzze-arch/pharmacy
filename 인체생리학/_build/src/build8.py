@@ -32,7 +32,7 @@ for ch in sorted(set(p['ch'] for p in lib.PAGES)):
         lib.PAGES[i]['html'] = h
 for p in lib.PAGES:
     if 'class="pb qp"' not in p['html']:
-        p['html'] = allen.annotate_all(p['html'])
+        p['html'] = allen.annotate_all(p['html'], {'Skeletal': '골격근', 'Smooth': '평활근', 'Lateral': '측낭 = 종말수조'})
 import re as _re
 for i, p in enumerate(lib.PAGES):
     if p['ch'] and 'class="part">CHAPTER' in p['html']:
