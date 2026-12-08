@@ -280,7 +280,7 @@ SS("VI", "HIV — 수용체 · 케모카인 · 임상 · 치료제",
    '<div class="row c2">' +
    card("항-HIV 치료제 5그룹 (칵테일 요법) <span class='ms'>★</span>",
         table(["그룹", "대표 약"], [
-            ["<b>NRTI</b> (뉴클레오사이드+RT)", "<b>AZT(지도부딘)</b>, 라미부딘(3TC), 테노포비어"],
+            ["<b>NRTI</b> (뉴클레오사이드+RT)", "<b>AZT(지도부딘)</b>, 라미부딘(3TC), 테노포비어(뉴클레오타이드)"],
             ["<b>NNRTI</b> (논뉴클레오+RT)", "—"],
             ["<b>PI</b> (프로테이스)", "<b>리토나비어</b>, 로피나비어"],
             ["부착/융합 억제", "gp120·gp41"],
@@ -587,7 +587,7 @@ def build_cover():
 <div class="cv-h"><span class="t1">병원성</span><span class="t2">바이러스</span><span class="t3">기말 통합 마스터 노트</span></div>
 <div class="cv-flow">(−)ssRNA → 파라믹소·랍도·번야·오르토믹소 → 레트로 → HBV</div>
 <div class="cv-chips"><span class="cv-chip">상세 요약 13</span><span class="cv-chip">실전 세트 7 · {nq}문항</span><span class="cv-chip">페이지별 셀프테스트</span><span class="cv-chip">녹취록 5개 반영</span><span class="cv-chip">암기 공식 · 종합 비교표</span></div>
-<div class="cv-txt"><span class="r">기말 범위 = Viruses_2026 120쪽~끝</span> · 시험 12/14(월)–18(금) · 중간45·기말45·출석10.<br>
+<div class="cv-txt"><span class="r">기말 범위 = Viruses_2026 120쪽~끝</span> · 시험 <b>12/11(금)</b> · 중간45·기말45·출석10.<br>
 형식: <b>보기 ①~⑪ 세트 → 문항별 지정 개수 고르기</b> · 약 45문항 · 1점 · 서술형 없음.<br>
 각 요약 뒤 <b>셀프테스트(안 보고 답하기)</b>, 세트는 <b>문제 → 바로 해설</b>.<br>
 교수님 녹취에서 강조한 건 🎯, 출제 유력은 ★로 표시했어.</div>
@@ -595,7 +595,7 @@ def build_cover():
 <div class="cv-st"><b>13</b><span>요약 페이지<br>슬라이드+녹취록</span></div>
 <div class="cv-st"><b>7</b><span>실전 세트<br>{nq}문항</span></div>
 <div class="cv-st"><b>5</b><span>녹취록<br>수업 2–6</span></div>
-<div class="cv-st"><b>12/14</b><span>시험 시작<br>~12/18(금)</span></div></div></div>
+<div class="cv-st"><b>12/11</b><span>시험<br>금요일</span></div></div></div>
 <div class="cv-toc"><div class="t">CONTENTS</div>{rows}</div>
 <div class="cv-parts">
 <div class="cv-p" style="border-top-color:#7a1fb0"><div class="a">파라믹소·랍도·번야</div><div class="b">홍역·볼거리·RSV · 광견병(Negri) · 한타(이호왕)</div></div>

@@ -6,7 +6,7 @@ lib.load_bank()
 lib.SPLIT = True; lib.NOWORK = True  # 기말: 영어 원문 → 한글 번역, 내 풀이 칸 없음
 LVF = os.path.join(D, 'levels8.json')
 LV = json.load(open(LVF)) if os.path.exists(LVF) else {}
-mods = sys.argv[1:] or ['c8', 'c9', 'c10', 'c11', 'c13', 'c14']
+mods = sys.argv[1:] or ['c8', 'c9', 'c10', 'c11', 'c13', 'c14', 'c16']
 for m in mods:
     importlib.import_module(m).build()
 # chapter start pages for TOC (cover = page 1, so offset 2)
@@ -15,7 +15,7 @@ for i, p in enumerate(lib.PAGES):
     starts.setdefault(p['ch'] if p['ch'] else (99 if i > 2 else 0), i + 2)
 import front8
 cover = front8.cover(starts)
-css = open(os.path.join(D, 'style.css'), encoding='utf-8').read()
+css = open(os.path.join(D, 'style.css'), encoding='utf-8').read() + 'td:first-child{word-break:keep-all}'
 secs = [cover]
 # Q 번호를 장마다 1부터 다시 매기기 + 장별 용어 풀이 자동 적용
 import re as _r

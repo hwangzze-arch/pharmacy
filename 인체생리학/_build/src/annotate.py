@@ -196,12 +196,20 @@ def _cls(tag):
     m = re.search(r'class="([^"]*)"', tag)
     return set(m.group(1).split()) if m else set()
 
+# 장별 풀이 덮어쓰기 — 같은 낱말도 장마다 뜻이 다름 (예: 재흡수 = 8장 신경전달물질 / 14·16장 콩팥·창자)
+_RE = '걸러지거나 분비된 물질을 다시 혈액 쪽으로 되돌려 흡수하는 것'
+_CC = '헨레고리 오름·내림 다리가 반대 방향으로 흐르며 수질 안팎의 삼투 농도 차이를 키우는 것'
+KO_CH = {c: {'재흡수': _RE} for c in (9, 10, 11, 13, 16)}
+KO_CH[14] = {'재흡수': _RE, '역류 증폭': _CC, '증폭': _CC}
+KO_CH['F8'] = {'재흡수': _RE, '역류 증폭': _CC, '증폭': _CC}
+
 def annotate_chapter(htmls, ch):
     """htmls: list of page html of one chapter. 반환: 수정된 list."""
     abbr = ABBR_CH.get(ch, []) + ABBR
     done = set()
     en_items = sorted(EN.items(), key=lambda x: -len(x[0]))
-    ko_items = sorted(KO.items(), key=lambda x: -len(x[0]))
+    ko = dict(KO); ko.update(KO_CH.get(ch, {}))
+    ko_items = sorted(ko.items(), key=lambda x: -len(x[0]))
     out = []
     for html in htmls:
         parts = TOKEN.split(html)

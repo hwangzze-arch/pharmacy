@@ -2,7 +2,7 @@ import os, sys, glob, importlib
 D = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, D)
 
-MODS = ["k00_front", "k10_ms1", "k20_ms2", "k30_ms3", "k40_ms4", "k50_chrom", "k60_gc", "k90_final"]
+MODS = ["k00_front", "k10_ms1", "k20_ms2", "k30_ms3", "k40_ms4", "k50_chrom", "k60_gc", "k70_lc", "k90_final"]
 ENTRIES = []
 for m in MODS:
     ENTRIES += importlib.import_module(m).E
@@ -29,7 +29,7 @@ for e in ENTRIES:
     if pid in annot.NOTES: e["_note"] = annot.NOTES[pid]
 NOTE_HD = '<div class="mynote"><div class="nt">✍️ 내 필기</div>'
 
-FOOT = "의약품분석학 II · 기말고사 마스터 요약본 (Lecture 5 질량분석법 · Lecture 6 크로마토그래피 · Lecture 7 GC ~)"
+FOOT = "의약품분석학 II · 기말고사 마스터 요약본 (Lecture 5 질량분석법 · Lecture 6 크로마토그래피 · Lecture 7 GC · Lecture 8 HPLC)"
 
 CSS = r"""
 @page { size: 297mm 210mm; margin: 0; }
@@ -79,7 +79,7 @@ li{margin:0 0 2px 0;}
 .one .lb{background:rgba(255,255,255,.18);border-radius:6px;font-size:.8em;padding:1px 8px;white-space:nowrap;}
 table.t{border-collapse:collapse;width:100%;margin:3px 0 6px 0;font-size:.93em;background:#fff;}
 table.t th{background:#eef0f8;color:#2f3a8f;font-weight:700;text-align:left;}
-table.t th,table.t td{border:1px solid #dcdfe8;padding:2px 6px;vertical-align:top;}
+table.t th,table.t td{border:1px solid #dcdfe8;padding:2px 6px;vertical-align:top;word-break:keep-all;overflow-wrap:break-word;}
 y{background:#ffe98a;padding:0 2px;border-radius:2px;}
 g{background:#bff0c8;padding:0 2px;border-radius:2px;}
 pk{background:#ffd3e0;padding:0 2px;border-radius:2px;}
