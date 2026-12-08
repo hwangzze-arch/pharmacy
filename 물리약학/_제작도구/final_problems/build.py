@@ -72,7 +72,13 @@ for key, its, parts in extract.all_books():
         for e in it.get('exs', []):
             fl.append(('연결', '<b>예)</b> ' + clean(e['q']) + ' → ' + ' · '.join(clean(x[0]) for x in e['st'])))
         if it['extra']:
-            fl.append(('연결', clean(strip_box(it['extra']))))
+            figs = re.findall(r'<svg.*?</svg>', it['extra'], flags=re.S)
+            txt = clean(strip_box(it['extra']))
+            if txt:
+                fl.append(('연결', txt))
+            for f in figs:   # 최종 요약본 해설 속 그림(CMC 그래프 · DLVO 곡선 등)은 바로 위 줄 아래에 붙여 살림
+                lab, tx, *w = fl[-1]
+                fl[-1] = (lab, tx + f'<div style="text-align:center;margin-top:3px">{f}</div>', *w)
         items.append(dict(t=key, part=part, src=src_of(it['src']) or '문제', title=it['title'], q=clean(it['q']), opts=[clean(c) for c in (it['chs'] or [])] or None,
                           a=clean(it['ans']), flow=fl, one=clean(it['brain'] or it['ans']), kind='p'))
 

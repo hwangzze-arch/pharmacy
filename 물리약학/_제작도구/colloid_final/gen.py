@@ -74,11 +74,13 @@ def zeta(w=230, h=130):
 
 
 def lineplot(w=200, h=120, slope=0.5, y0v=0.3, xl='c', yl='Hc/τ', note='y절편 = 1/M'):
-    x0, y0, x1, y1 = 34, 10, w - 8, h - 20
+    longy = len(yl) > 6   # 긴 y축 이름은 축 왼쪽에 다 안 들어가므로 축 위에 왼쪽 정렬로
+    x0, y0, x1, y1 = 34, (24 if longy else 10), w - 8, h - 20
     X = lambda t: x0 + (x1 - x0) * t
     Y = lambda v: y1 - (y1 - y0) * v
     pts = ''.join(f'<circle cx="{X(t):.1f}" cy="{Y(y0v + slope * t):.1f}" r="3" fill="#4954d1"/>' for t in (.15, .35, .55, .75, .92))
-    return (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">' + _axes(w, h, x0, y0, x1, y1, xl, yl)
+    ax = _axes(w, h, x0, y0, x1, y1, xl, '' if longy else yl) + (f'<text x="4" y="13" font-size="11">{yl}</text>' if longy else '')
+    return (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">' + ax
             + f'<line x1="{x0}" y1="{Y(y0v):.1f}" x2="{X(1):.1f}" y2="{Y(y0v + slope):.1f}" stroke="#c4501f" stroke-width="2"/>{pts}'
             f'<circle cx="{x0}" cy="{Y(y0v):.1f}" r="4" fill="#b91c1c"/><text x="{x0 + 8}" y="{Y(y0v) + 14:.1f}" font-size="10.5" font-weight="800" fill="#b91c1c">{note}</text></svg>')
 
