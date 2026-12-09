@@ -4,7 +4,7 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lib
-import p0_front, p1_ch32, p2_ch4, p3_ch5, p4_exam, p5_cards
+import p0_front, p1_ch32, p2_ch4, p3_ch5, p6_ch6, p4_exam, p5_cards
 
 starts = {}
 p0_front.add_cover()
@@ -12,6 +12,7 @@ starts['00'] = len(lib.pages) + 1; p0_front.add_strategy()
 starts['01'] = len(lib.pages) + 1; p1_ch32.add()
 starts['02'] = len(lib.pages) + 1; p2_ch4.add()
 starts['03'] = len(lib.pages) + 1; p3_ch5.add()
+starts['04'] = len(lib.pages) + 1; p6_ch6.add()
 starts['ex'] = len(lib.pages) + 1; p4_exam.add()
 starts['ck'] = len(lib.pages) + 1; p5_cards.add()
 

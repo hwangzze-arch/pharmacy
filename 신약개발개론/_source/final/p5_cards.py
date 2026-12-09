@@ -3,7 +3,7 @@ from lib import page, ph
 
 
 def add():
-    page(ph('기말', '✓ 헷갈리는 쌍', '맞바꾸기 주의 — TOP 14', '') + '''
+    page(ph('기말', '✓ 헷갈리는 쌍', '맞바꾸기 주의 — TOP 15', '') + '''
 <div class="body">
   <table class="t" style="--pcs:#efeaff">
     <tr><th style="width:26%">쌍</th><th>맞는 것</th><th>뒤집으면 오답</th></tr>
@@ -20,6 +20,7 @@ def add():
     <tr><td><b>오가노이드 ↔ 칩</b></td><td>오가노이드=줄기세포 분화 / 칩=영양 공급(미세유체)</td><td>정의 맞바꾸기 ✗</td></tr>
     <tr><td><b>GLP ↔ GMP</b></td><td>GLP = 시험(Laboratory) / GMP = 생산(Manufacturing)</td><td>“GLP = 공장 생산 기준” ✗</td></tr>
     <tr><td><b>단회 ↔ 반복투여</b></td><td>단회 = 1회·단기간 / 반복 = 중·장기간 · 발암성 = 1~2년</td><td>“단회 = 중·장기” ✗</td></tr>
+    <tr><td><b>NOAEL ↔ MABEL</b></td><td>NOAEL = 독성 최고 무해 용량 → MRSD(<b>최대</b>) / MABEL = 효과 최소(더 낮음)</td><td>“MRSD = 최소 용량” · “HED는 가장 큰 값” ✗</td></tr>
     <tr><td><b>FDA 현대화법 2.0</b></td><td>비동물 시험 <b>허용</b>(2022.12)</td><td>“동물실험 금지·비동물 의무” ✗</td></tr>
   </table>
 </div>''', style='--pc:#5b3fd1;--pcs:#efeaff')
@@ -35,7 +36,7 @@ def add():
   <div class="card"><h3 style="font-size:11pt">🐭 전임상</h3>
   <div class="small">순서: <b>안전성 → 유효성</b><br>침팬지 99%>쥐 81%(쥐=실용성)<br>탐색적(후보 전, Non-GLP)=Discovery<br>규제적(후보 후)=Development·GLP<br>골관절염=토끼 · 현대화법 2.0=비동물 <b>허용</b></div></div>
   <div class="card"><h3 style="font-size:11pt">📋 GLP</h3>
-  <div class="small">= 비임상시험 관리기준<br>계기 <b>탈리도마이드</b>, 통합 <b>1981 OECD</b><br>흐름: 개시→준비→실시→Data→종료→보관<br><b>QAU</b> = 독립 제3자 점검<br><b>CRO</b> = GLP 시험 대행(식약처 감독) · CMC = GMP 시험약 제조<br>단회투여: <b>2종·2경로·2주·암수</b></div></div>
+  <div class="small">= 비임상시험 관리기준<br>계기 <b>탈리도마이드</b>, 통합 <b>1981 OECD</b><br>흐름: 개시→준비→실시→Data→종료→보관<br><b>QAU</b> = 독립 제3자 점검<br><b>CRO</b> = GLP 시험 대행(식약처 감독) · CMC = GMP 시험약 제조<br>단회투여: <b>2종·2경로·2주·암수</b><br><b>HED = NOAEL × Km/37 → 최소 HED ÷ 10 = MRSD</b></div></div>
   <div class="card" style="border-color:#f5b6cb;background:#fff6f9"><h3 style="font-size:11pt;color:#c2185b">⚠ 출제 1순위</h3>
-  <div class="small">potency/efficacy <b>그래프 해석</b><br>A·B·C·D 중 “역가 최고/효능 낮은 약”<br>약물 내성 시 EC50·Emax 변화<br>(교수님: “예시 문제로 내기 좋은 주제”)</div></div>
+  <div class="small"><b>NOAEL → HED → MRSD 계산</b>(Km 제공 · 확정)<br>potency/efficacy <b>그래프 해석</b><br>A·B·C·D 중 “역가 최고/효능 낮은 약”<br>약물 내성 시 EC50·Emax 변화<br>(교수님: “예시 문제로 내기 좋은 주제”)</div></div>
 </div>''', style='--pc:#5b3fd1;--pcs:#efeaff')
