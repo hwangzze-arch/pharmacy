@@ -31,7 +31,7 @@ def add_cover():
 <div class="cv-h"><span class="t1">신약개발개론</span>{grad("기말 9–15주")}<span class="t3">후보물질 · PD/PK · 전임상 · GLP to Clinic 통합 노트 (완성)</span></div>
 <div class="cv-flow">Hit → Lead → 후보물질 → PD · PK(ADME) → 전임상 · GLP → 대체법 → NOAEL · HED · MRSD</div>
 <div class="cv-chips"><span class="cv-chip">단원별 상세요약</span><span class="cv-chip">개념문제 42</span><span class="cv-chip">실전문제 44 (객관식 · O/X · 단답 · 서술)</span><span class="cv-chip">녹취록 6개 반영</span><span class="cv-chip">헷갈리는 쌍 · 암기카드</span></div>
-<div class="cv-txt"><span class="r">기말 범위 = 9주차(Virtual screening)~</span> · 10주차 휴강, 13주차 녹화 보강 · 14주차(규제적 전임상·독성시험) 반영. 기말 = <b>45점 · 객관식 + 단답 · 계산 문제</b>.<br>
+<div class="cv-txt"><span class="r">기말 범위 = 9주차(Virtual screening)~</span> · 10주차 휴강, 13주차 녹화 보강 · 14주차(규제적 전임상·독성시험) · <b>15주차(GLP to Clinic, NOAEL → HED → MRSD)</b>까지 반영 = 기말 범위 완성. 기말 = <b>45점 · 객관식 + 단답 · 계산 문제</b>.<br>
 중간 형식: <b>객관식 26 · 단답 14 · 서술 0</b> → 보기는 <b>두 개념 맞바꾸기 · 한 단어 뒤집기</b> 중심.<br>
 단원마다 <b>상세요약 → 개념문제</b>, 마지막에 <b>실전문제 → 헷갈리는 쌍 · 암기카드</b>.<br>
 교수님이 “예시 문제로 내기 좋다”고 한 건 <b>분홍 태그</b>로 표시했어.</div>
@@ -39,14 +39,14 @@ def add_cover():
 <div class="cv-st"><b>6</b><span>주차 반영<br>9 · 11~14 · 15</span></div>
 <div class="cv-st"><b>86</b><span>문제<br>개념 42 · 실전 44</span></div>
 <div class="cv-st"><b>6</b><span>녹취록<br>11/4 ~ 12/9</span></div>
-<div class="cv-st"><b>2</b><span>출제 힌트<br>그래프 · 약물 내성</span></div></div></div>
+<div class="cv-st"><b>5</b><span>출제 힌트<br>계산 · 그래프 · 내성 · 사람 세포 · 이눌린</span></div></div></div>
 <div class="cv-toc"><div class="t">CONTENTS</div>{rows}</div>
 <div class="cv-parts">
 <div class="cv-p" style="border-top-color:#3b6fd8"><div class="a">PART 01 Hit → Lead</div><div class="b">스크리닝 · SAR · Lead 조건 · 후보 조건 · AI</div></div>
 <div class="cv-p" style="border-top-color:#0e8a83"><div class="a">PART 02 PD · PK</div><div class="b">Emax · EC50 · 역가/효능 · 내성 · ADME</div></div>
 <div class="cv-p" style="border-top-color:#6a4ae0"><div class="a">PART 03 전임상 · GLP</div><div class="b">탐색적 vs 규제적 · GLP/GMP · CRO · 대체법 · 독성시험</div></div>
-<div class="cv-p" style="border-top-color:#e2553a"><div class="a">★ 실전 · ✓ 암기</div><div class="b">실전 44문항(족보·계산 포함) · 헷갈리는 쌍 TOP 14</div></div>
-<div class="cv-p" style="border-top-color:#9aa0b0"><div class="a">PART 04 GLP to Clinic</div><div class="b">Q&amp;A 7 · NOAEL → HED → MRSD · MABEL</div></div></div>
+<div class="cv-p" style="border-top-color:#d97706"><div class="a">PART 04 GLP to Clinic</div><div class="b">Q&amp;A 7 · NOAEL → HED → MRSD · MABEL</div></div>
+<div class="cv-p" style="border-top-color:#e2553a"><div class="a">★ 실전 · ✓ 암기</div><div class="b">실전 44문항(족보·계산 포함) · 헷갈리는 쌍 TOP 15</div></div></div>
 <div class="cv-src">김한준 교수님 9·11·12·13(보강)·14·15주차 강의 슬라이드 · 수업 녹취록(2026-11-04 ~ 12-09) · 주차별 요약정리를 바탕으로 정리</div>''', cls='page cover4')
 
 
