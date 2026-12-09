@@ -1,7 +1,7 @@
 @page { size: 841.92pt 594.96pt; margin: 0; }
 :root{--ink:#1d1b2e;--sub:#5d5a72;--pc:#5b3fd1;--pcs:#efeaff;--line:#d9d5ea;}
 *{box-sizing:border-box;} html,body{margin:0;padding:0;background:#fff;}
-body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+body{font-family:'Noto Sans KR',sans-serif;word-break:keep-all;overflow-wrap:anywhere;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;}
 .page{width:841.92pt;height:594.96pt;padding:22pt 32pt 0;position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column;}
 .hd{display:flex;align-items:center;gap:8pt;border-bottom:1.4pt solid var(--pc);padding-bottom:5pt;}
 .hd .tg{background:var(--pc);color:#fff;font-weight:700;font-size:10pt;border-radius:10pt;padding:2pt 9pt;}
@@ -28,3 +28,4 @@ table.t td.c{text-align:center;font-weight:900;color:#c2185b;font-size:10.5pt;}
 .cover .sub{font-size:13pt;color:var(--sub);} .note{font-size:9.4pt;line-height:1.7;color:var(--ink);background:#f7f5ff;border-radius:6pt;padding:7pt 10pt;margin-top:7pt;}
 .row2{display:grid;grid-template-columns:1.25fr 1fr;gap:14pt;} .row2 h3{margin:0 0 5pt;font-size:11pt;color:var(--pc);}
 .memo{border-style:dashed;background:repeating-linear-gradient(#fff 0 21px,#f1eff8 21px 22px);}
+table.t td.c{white-space:nowrap;}

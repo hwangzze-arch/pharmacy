@@ -44,7 +44,7 @@ page(f'''<div class="cover">
 <tr><td>객관식 (5지선다)</td><td>1~25</td><td>각 1점 · 25점</td></tr>
 <tr><td>단답형</td><td>26~40</td><td>각 1점 · 15점</td></tr>
 <tr><td>계산 서술 (NOAEL → HED → MRSD)</td><td>41</td><td>5점</td></tr></table>
-<div class="note">· 실제 기말 공지 반영: 45점 · 객관식 + 단답 · <b>계산 문제(Km 값 제공)</b> · 중간 범위 미출제 · Q&amp;A도 범위<br>
+<div class="note">· 실제 기말 공지 반영: 45점 · 객관식 + 단답 · <b>계산 문제(Km 값만 제공 — HED 공식은 외워서)</b> · 중간 범위 미출제 · Q&amp;A도 범위<br>
 · 족보 메모대로 <b>보기를 한 단어씩 바꾼</b> 함정이 많아요. 계산기 없이 종이로 풀어 보세요.<br>
 · 문제지에는 정답이 없어요. 다 푼 뒤 뒤쪽 <b>정답·해설</b>로 채점 → 틀린 문항의 주차 노트로 복습.</div></div>''')
 
@@ -76,15 +76,15 @@ def ans_table(rows):
 mrows = [f'<tr><td>{i}</td><td class="c">{CIR[a - 1]}</td><td>{why}</td><td>{w}</td></tr>' for i, (w, s_, o, a, why) in enumerate(MC, 1)]
 page(ans_table(mrows[:13]), ('정답·해설', '객관식 1~13', ''))
 page(ans_table(mrows[13:]), ('정답·해설', '객관식 14~25', ''))
-srows = [f'<tr><td>{i}</td><td colspan="2"><b>{a}</b></td><td>{w}</td></tr>' for i, (w, s_, a) in enumerate(SA, 26)]
+srows = [f'<tr><td>{i}</td><td><b>{a}</b></td><td>{w}</td></tr>' for i, (w, s_, a) in enumerate(SA, 26)]
 steps_html = ''.join(f'<tr><td>{k}</td><td>{v}</td><td class="c">{p}점</td></tr>' for k, v, p in steps)
-page(ans_table(srows), ('정답·해설', '단답 26~40', ''))
+page('<table class="t at"><tr><th style="width:9mm">번</th><th>정답</th><th style="width:26mm">주차</th></tr>' + ''.join(srows) + '</table>', ('정답·해설', '단답 26~40', ''))
 wk = {}
 for i, it in enumerate(MC, 1): wk.setdefault(it[0], []).append(i)
 for i, it in enumerate(SA, 26): wk.setdefault(it[0], []).append(i)
 wk.setdefault('15주차', []).append(41)
 wrows = ''.join(f'<tr><td>{k}</td><td>{", ".join(map(str, v))}</td></tr>' for k, v in sorted(wk.items(), key=lambda kv: [int(x) for x in __import__('re').findall(r'\d+', kv[0])]))
-page(f'''<div class="row2"><div><h3>41번 채점 기준 (5점)</h3><table class="t"><tr><th>단계</th><th>풀이</th><th>배점</th></tr>{steps_html}</table>
+page(f'''<div class="row2"><div><h3>41번 채점 기준 (5점)</h3><table class="t"><tr><th style="width:22mm">단계</th><th>풀이</th><th style="width:13mm;white-space:nowrap">배점</th></tr>{steps_html}</table>
 <div class="note">함정: NOAEL 숫자만 보면 <b>개(5.55)</b>가 가장 작지만, HED로 바꾸면 <b>랫드(1.5)</b>가 가장 작다 → 반드시 환산 후 비교. 안전계수는 <b>나누기</b>.</div></div>
 <div><h3>주차별 문항 — 틀린 번호의 주차를 복습</h3><table class="t"><tr><th>주차</th><th>문항</th></tr>{wrows}</table>
 <div class="note">점수 기준(참고): 중간 B컷 ≈ 25/40. 기말은 “중간보다 쉽게”라고 했으니 <b>36/45 이상</b>을 목표로.</div></div></div>''',
