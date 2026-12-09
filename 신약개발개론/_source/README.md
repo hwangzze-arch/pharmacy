@@ -14,3 +14,5 @@
 14주차(`week14/`, 2026-12-02 전임상연구)는 슬라이드 8~13·16~31이 12·13주차와 같아서, 겹치는 페이지는 PDF를 덮어쓰지 않고 `content_r.py`가 그 주차 content의 설명을 가져와 이번 슬라이드 번호·그림으로 새로 렌더링함(번호는 `renum`으로 바꿈). 새 내용(Q&A·CMC/CRO/CDMO·독성실험 종류·FDA 비임상 리뷰)은 `content_a~h.py`: `python3 build.py && node build.js && python3 merge.py`.
 
 15주차(`week15/`, 2026-12-09 GLP to Clinic 2)는 재사용 페이지 없이 `content_a~g.py`에 작성(NOAEL → HED → MRSD 계산 예제 포함): `python3 build.py && node build.js && python3 merge.py`.
+
+`mock/` = 기말 통합 모의고사(문제지 + 정답·해설 분리, 45점: 객관식 25 · 단답 15 · 계산 서술 1). 문항은 `q_*.py`, 정답 위치는 gen.py가 ①~⑤ 각 5개로 맞춤: `python3 gen.py && node build.js` → `신약개발개론_기말_통합모의고사.pdf`.
