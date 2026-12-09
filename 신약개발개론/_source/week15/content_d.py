@@ -22,7 +22,7 @@ dict(title="HED — 인간등가용량 · 체표면 환산표", slide="16", img=
 <p class="note">표의 일부(햄스터·페럿·기니픽·마모셋·다람쥐원숭이·개코원숭이·마이크로/미니 피그)는 생략 — FDA draft guideline 수치</p>""",
      ex="""<p>“÷” 값의 정체 = <b>사람 Km ÷ 동물 Km</b>. 예: 랫드 37 ÷ 6 = 6.2, 개 37 ÷ 20 = 1.85 ≈ 1.8.</p>
 <p>그래서 결국 <b>HED = 동물 용량 × 동물 Km / 37</b> 하나만 외우면 돼(20쪽).</p>
-<p class="box"><span class="tag">계산</span>시험장 대비 Km 암기: <pk>사람 37 · 생쥐 3 · 랫드 6 · 토끼 12 · 원숭이 12 · 개 20</pk>.</p>"""),
+<p class="box"><span class="tag">계산</span>교수님: “<b>Km 값은 시험에서 드릴 예정</b>” → 공식만 외우기. 참고 Km: <pk>사람 37 · 생쥐 3 · 랫드 6 · 토끼 12 · 원숭이 12 · 개 20</pk>.</p>"""),
 
 dict(title="최적 동물종 선택 — 가장 작은 HED", slide="17", img="s17.jpg",
      sub="Selecting the most appropriate species",
