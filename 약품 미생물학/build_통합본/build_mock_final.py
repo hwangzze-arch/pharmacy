@@ -5,7 +5,17 @@ import core
 from hidecount import hide_counts
 
 m = importlib.import_module("f_mock_final")
-probs = [hide_counts(h) for k, h in core.PAGES if re.search(r'class="kicker">세트 \d+</div>', h)]
+_raw = [h for k, h in core.PAGES if re.search(r'class="kicker">세트 \d+</div>', h)]
+# 실제 시험처럼 약 15%(45문항 중 7개)만 정답 개수를 알려줌 — 세트마다 1개 이상, 단답·다답 섞어서
+KEEP_KEYS = ["MMR 백신", "잠복기가 길어", "보조수용체", "항녹농균", "엽산 경로를", "폴리엔 항진균제", "진균을"]
+KEEP = {}
+for _si, _s in enumerate(m.SETS):
+    for _qi, _q in enumerate(_s["qs"], 1):
+        if any(k in _q["q"] for k in KEEP_KEYS):
+            KEEP.setdefault(_si, set()).add(_qi)
+assert sum(len(v) for v in KEEP.values()) == 7, KEEP
+probs = [hide_counts(h, {qi: len(q["ans"]) for qi, q in enumerate(s["qs"], 1)}, KEEP.get(si, set()))
+         for si, (h, s) in enumerate(zip(_raw, m.SETS))]
 anss = [h for k, h in core.PAGES if re.search(r'class="kicker">세트 \d+ 해설</div>', h)]
 assert len(probs) == len(anss) == len(m.SETS) == 6
 nq = sum(len(s["qs"]) for s in m.SETS)
