@@ -5,6 +5,7 @@
 사용: python3 build_problems.py  → out.html → node render.js <pdf>"""
 import os, re, importlib
 import core
+from hidecount import hide_counts
 
 MODS = [("f_virus", "바이러스"), ("f_abx1", "항생제 1편"), ("f_abx2", "항생제 2편"), ("f_abx3", "항생제 3편"),
         ("f_abx4", "항생제 4편"), ("f_abx5", "항생제 5편"), ("f_euk", "진핵 미생물")]
@@ -77,7 +78,7 @@ for mod, label in MODS:
             b = f'<div class="ansitem"><div class="ansrow"><span class="num">{qi}.</span>'
             assert ha.count(b) == 1, (mod, si, qi)
             ha = ha.replace(b, f'<div class="ansitem mustq"><div class="ansrow"><span class="num">{qi}.</span>{BADGE}', 1)
-        all_q.append(hp)
+        all_q.append(hide_counts(hp))
         all_a.append(ha)
         info.append((mod, label, si, s))
 
@@ -88,6 +89,7 @@ for idx, (mod, label, si, s) in enumerate(info):
         if (mod, si, qi) in MUST:
             why, src = MUST[(mod, si, qi)]
             qt = re.sub(r"<[^>]+>", "", q["q"]).replace("★ ", "")
+            qt = re.sub(r"\s*\(\d+개\)", "", re.sub(r"\d+개 고르시오", "모두 고르시오", qt))
             must_rows.append((idx, label, f"세트 {si}-{qi}", qt, why, src))
 PER = 8
 chunks = [must_rows[i:i + PER] for i in range(0, len(must_rows), PER)]

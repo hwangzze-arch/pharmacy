@@ -208,10 +208,7 @@ for _s in SETS:
         assert len(_s["qs"]) == _n - 1, _k
 assert [len(_s["qs"]) for _s in SETS] == [8, 8, 8, 8, 8, 5], [len(_s["qs"]) for _s in SETS]
 
-# 2) 실제 시험처럼 '모두' 대신 고를 개수를 명시 (중간고사 형식, 시험_출제형식_메모.md)
-for _s in SETS:
-    for _q in _s["qs"]:
-        _q["q"] = _q["q"].replace("모두 고르시오.", f"{_q['n']}개 고르시오.")
+# 2) 정답 개수는 실제 시험처럼 문제 쪽에서 숨김 → build_mock_final.py (hidecount.py)
 
 # 3) 보기 순서를 섞음 — 계열별로 붙어 있으면 정답이 연속 번호가 되어 찍힘. 정답·해설 번호도 같이 바꿈
 def _remap(text, inv):
