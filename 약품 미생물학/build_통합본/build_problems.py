@@ -56,6 +56,7 @@ CSS_EXTRA = """
 """
 
 all_q, all_a, info = [], [], []
+_GQ = [0]
 for mod, label in MODS:
     del core.PAGES[:]
     del core.TOC[:]
@@ -78,7 +79,10 @@ for mod, label in MODS:
             b = f'<div class="ansitem"><div class="ansrow"><span class="num">{qi}.</span>'
             assert ha.count(b) == 1, (mod, si, qi)
             ha = ha.replace(b, f'<div class="ansitem mustq"><div class="ansrow"><span class="num">{qi}.</span>{BADGE}', 1)
-        all_q.append(hide_counts(hp))
+        # 실제 시험처럼 약 15%만 개수 표시 (전체 문항 번호 기준 7개 중 1개꼴, 고정)
+        _keep = {qi for qi in range(1, len(s["qs"]) + 1) if (_GQ[0] + qi) % 7 == 0}
+        all_q.append(hide_counts(hp, {qi: len(q["ans"]) for qi, q in enumerate(s["qs"], 1)}, _keep))
+        _GQ[0] += len(s["qs"])
         all_a.append(ha)
         info.append((mod, label, si, s))
 
