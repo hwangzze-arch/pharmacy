@@ -20,7 +20,7 @@ for si, S in enumerate(F.SETS, 1):
         if n != len(ans): errs.append(f"n={n} != 정답수 {len(ans)}")
         if len(set(ans)) != len(ans): errs.append("정답 중복")
         if any(a < 0 or a >= len(box) for a in ans): errs.append("정답 번호 범위 밖")
-        m = re.search(r"(\d)개 고르시오|\((\d)개\)", q["q"])
+        m = re.search(r"(\d+)개 고르시오|\((\d+)개\)", q["q"])
         if m and int(m.group(1) or m.group(2)) != n: errs.append(f"문구 개수 {m.group(0)} != n {n}")
         if "모두" not in q["q"] and not m: errs.append("개수도 '모두'도 없는 문구")
         O, X = set(), set()
