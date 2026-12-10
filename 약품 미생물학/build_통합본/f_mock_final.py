@@ -7,35 +7,59 @@ from setkit import Kit
 K = Kit("vr", "mock")
 SET, SETS = K.SET, K.SETS
 
-SET("A · 바이러스 (뒤 부분)",
-    ["광견병 바이러스", "한타바이러스", "인플루엔자 바이러스", "HIV", "HTLV-1", "HBV", "타미플루", "아만타딘", "잉가비린",
-     "우미페노비르", "리토나비어"],
+SET("A · 바이러스 ① 파라믹소 · 랍도 · 번야 · 인플루엔자",
+    ["니파 바이러스", "홍역 바이러스", "볼거리 바이러스", "파라인플루엔자 바이러스", "RSV", "광견병 바이러스", "한타바이러스",
+     "인플루엔자 A형", "인플루엔자 B형", "Negri 소체", "Koplik 반점"],
     [
-     dict(q="잠복기가 길어 물린 뒤에 백신을 맞아도 치료 효과를 내는 것을 1개 고르시오.", n=1, ans=[0],
-          exp=["O|①::광견병 — 잠복기 ~4주, 물린 뒤 백신이 치료(국시 빈출)."]),
-     dict(q="성인 T세포 백혈병(ATLL)과 HAM/TSP를 일으키는 것을 1개 고르시오.", n=1, ans=[4],
-          exp=["O|⑤::HTLV-1 (Deltaretrovirus)."]),
-     dict(q="뉴라미니다아제(NA)를 억제해 자손 바이러스의 방출을 막는 약을 1개 고르시오.", n=1, ans=[6],
-          exp=["O|⑦::타미플루(오셀타미비르)."]),
-     dict(q="M2 이온채널을 막지만 내성 때문에 WHO가 사용을 중지한 약을 1개 고르시오.", n=1, ans=[7],
-          exp=["O|⑧::아만타딘(·리만타딘) — 탈외피 억제."]),
-     dict(q="인플루엔자 NP를 표적으로 하는 신규 약을 1개 고르시오.", n=1, ans=[8],
-          exp=["O|⑨::잉가비린."]),
-     dict(q="HA2를 표적으로 막 융합을 막는 신규 약을 1개 고르시오.", n=1, ans=[9],
-          exp=["O|⑩::우미페노비르."]),
-     dict(q="원래 HIV 프로테이스 억제제지만 팍스로비드에서 CYP3A4 억제 PK 인핸서로 쓰이는 약을 1개 고르시오.", n=1, ans=[10],
-          exp=["O|⑪::리토나비어."]),
-     dict(q="역전사(reverse transcription) 과정을 거치는 바이러스를 모두 고르시오.", n=3, ans=[3, 4, 5],
-          exp=["O|④⑤::레트로바이러스(HIV · HTLV).", "O|⑥::HBV — 역전사를 하는 간염 바이러스.",
-               "X|①::광견병(랍도) — (−)ssRNA.", "X|②::한타(번야) — (−)ssRNA.", "X|③::인플루엔자(오르토믹소) — (−)ssRNA.",
-               "X|⑦⑧⑨⑩⑪::약."]),
-     dict(q="등줄쥐가 자연숙주이자 매개체이며 신증후군 출혈열을 일으키는 것을 1개 고르시오.", n=1, ans=[1],
-          exp=["O|②::한타바이러스."]),
+     dict(q="★ 잠복기가 길어 물린 뒤에 백신을 맞아도 치료 효과를 내는 것을 1개 고르시오.", n=1, ans=[5],
+          exp=["O|⑥::광견병 — 잠복기 ~4주 (국시 빈출, 수업3)."]),
+     dict(q="리바비린의 대상으로 보기에 있으면 맞는 것으로 보는 바이러스를 모두 고르시오.", n=2, ans=[4, 6],
+          exp=["O|⑤::RSV — 공식 적응증(+ HCV).", "O|⑦::한타 — 효과 보고, 보기에 있으면 맞음(수업3).",
+               "X|①::니파 — 치료제 없음.", "X|②③::홍역·볼거리 — 치료제 없음.", "X|④::파라인플루엔자 — 치료제 없음.",
+               "X|⑥::광견병 — 치료제 없음(면역글로불린만).", "X|⑧⑨::인플루엔자 — 타미플루 등.", "X|⑩⑪::소체·반점(바이러스 아님)."]),
+     dict(q="공기(비말핵)로 전파되고 R0가 가장 높은 것을 1개 고르시오.", n=1, ans=[1],
+          exp=["O|②::홍역 — R0 12~18."]),
+     dict(q="홍역에서 발진이 나기 2~3일 전 입 안 점막에 나타나는 것을 1개 고르시오.", n=1, ans=[10],
+          exp=["O|⑪::Koplik 반점.", "X|⑩::Negri 소체는 광견병."]),
+     dict(q="광견병 진단에 쓰는, 감염세포 세포질의 봉입체를 1개 고르시오.", n=1, ans=[9],
+          exp=["O|⑩::Negri 소체."]),
+     dict(q="등줄쥐가 자연숙주이자 매개체이며 신증후군 출혈열을 일으키는 것을 1개 고르시오.", n=1, ans=[6],
+          exp=["O|⑦::한타바이러스 — 1976 이호왕, 한탄강."]),
+     dict(q="분절 재편성(대변이)으로 팬데믹을 일으킬 수 있는 것을 1개 고르시오.", n=1, ans=[7],
+          exp=["O|⑧::인플루엔자 A형 — 대변이(shift)는 A형만.", "X|⑨::B형은 아형 없이 계열 2개(야마가타·빅토리아)."]),
+     dict(q="MMR 백신으로 예방하는 파라믹소바이러스과 바이러스를 모두 고르시오.", n=2, ans=[1, 2],
+          exp=["O|②::홍역.", "O|③::볼거리. (풍진은 토가바이러스)", "X|①::니파 — 백신 없음.",
+               "X|④::파라인플루엔자 — 백신 없음.", "X|⑤::RSV — 뉴모바이러스과, 백신 없음.", "X|⑥::광견병 — 랍도, 사백신.",
+               "X|⑦::한타 — 번야, 한타박스.", "X|⑧⑨::인플루엔자 — 오르토믹소.", "X|⑩⑪::소체·반점."]),
+    ])
+
+SET("B · 바이러스 ② 항바이러스제 · 레트로 · HBV",
+    ["타미플루", "아만타딘", "발록사비르", "파비피라비르", "라미부딘", "테노포비어", "엔테카비어", "리토나비어", "CCR5",
+     "HBsAg", "HTLV-1"],
+    [
+     dict(q="★ NA를 억제해 자손 바이러스의 방출을 막는 약을 1개 고르시오.", n=1, ans=[0],
+          exp=["O|①::타미플루(오셀타미비르) — 국시 빈출(수업3).", "X|②::아만타딘 = M2 → 탈외피."]),
+     dict(q="PA(cap-dependent endonuclease)를 표적으로 캡 스내칭을 막는 약을 1개 고르시오.", n=1, ans=[2],
+          exp=["O|③::발록사비르."]),
+     dict(q="RdRp(PB1)를 표적으로 RNA 중합을 막는 약을 1개 고르시오.", n=1, ans=[3],
+          exp=["O|④::파비피라비르."]),
+     dict(q="★ HIV와 만성 B형 간염 양쪽에 쓰는 약을 모두 고르시오.", n=2, ans=[4, 5],
+          exp=["O|⑤::라미부딘.", "O|⑥::테노포비어 — '라테'(수업6).", "X|⑦::엔테카비어 — HBV만.",
+               "X|①②③④::인플루엔자 약.", "X|⑧::리토나비어 — HIV PI.", "X|⑨::보조수용체.", "X|⑩::백신 항원.", "X|⑪::바이러스."]),
+     dict(q="현재 만성 B형 간염 표준 치료제를 모두 고르시오.", n=2, ans=[5, 6],
+          exp=["O|⑥::테노포비어.", "O|⑦::엔테카비어.", "X|⑤::라미부딘 — 내성으로 중단.",
+               "X|①②③④::인플루엔자 약.", "X|⑧::HIV PI.", "X|⑨⑩⑪::약이 아님."]),
+     dict(q="팍스로비드에서 CYP3A4를 억제하는 PK 인핸서로 쓰이는 약을 1개 고르시오.", n=1, ans=[7],
+          exp=["O|⑧::리토나비어 — 원래 HIV 프로테이스 억제제."]),
+     dict(q="HIV가 CD4와 함께 침투에 쓰는 보조수용체를 1개 고르시오.", n=1, ans=[8],
+          exp=["O|⑨::CCR5 (또는 CXCR4)."]),
+     dict(q="감염성이 없는 껍데기로 B형 간염 백신 항원이 되는 것을 1개 고르시오.", n=1, ans=[9],
+          exp=["O|⑩::HBsAg — 데인 입자는 감염성 O."]),
     ])
 
 ALL20 = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳"
 
-SET("B · ★ 실전형 구조 20지선다 — β-락탐 (항생제 1~3편)",
+SET("C · ★ 실전형 구조 20지선다 — β-락탐 (항생제 1~3편)",
     ["img:piperacillin", "img:ticarcillin", "img:carbenicillin", "img:methicillin", "img:oxacillin", "img:ampicillin",
      "img:amoxicillin", "img:penG", "img:cefoxitin", "img:cefotetan", "img:moxalactam", "img:flomoxef", "img:cefazolin",
      "img:cefepime", "img:ceftaroline", "img:imipenem", "img:meropenem", "img:aztreonam", "img:clavulanate", "img:sulbactam"],
@@ -72,7 +96,7 @@ SET("B · ★ 실전형 구조 20지선다 — β-락탐 (항생제 1~3편)",
                "X|⑯⑰::카바페넴.", "X|⑱::모노박탐."]),
     ], cols=3)
 
-SET("C · ★ 국시형 20지선다 — 정균 · 작용 위치 (항생제 3~5편)",
+SET("D · ★ 국시형 20지선다 — 정균 · 작용 위치 (항생제 3~5편)",
     ["아목시실린", "세프트리악손", "메로페넴", "반코마이신", "텔라반신", "사이클로세린", "콜리스틴", "네오마이신", "스펙티노마이신",
      "미노사이클린", "티게사이클린", "클로람페니콜", "클래리스로마이신", "에리스로마이신", "링코마이신", "클린다마이신",
      "설폰아마이드", "트리메토프림", "리팜핀", "노르플록사신"],
@@ -106,7 +130,7 @@ SET("C · ★ 국시형 20지선다 — 정균 · 작용 위치 (항생제 3~5�
           exp=["O|⑮::링코마이신.", "X|⑯::클린다마이신은 Cl을 붙인 반합성, 사람용."]),
     ], cols=3)
 
-SET("D · ★ 실전형 구조 20지선다 — 단백질·핵산·항진균 (항생제 3~5편)",
+SET("E · ★ 실전형 구조 20지선다 — 단백질·핵산·항진균 (항생제 3~5편)",
     ["img:amphotericinB", "img:nystatin", "img:flucytosine", "img:terbinafine", "img:tolnaftate", "img:trimethoprim",
      "img:prontosil", "img:nalidixic", "img:norfloxacin", "img:rifamycin", "img:actinomycinD", "img:daunorubicin",
      "img:doxorubicin", "img:mitomycinC", "img:cisplatin", "img:tetracycline", "img:erythromycin", "img:chloramphenicol",
@@ -143,7 +167,7 @@ SET("D · ★ 실전형 구조 20지선다 — 단백질·핵산·항진균 (항
           exp=["O|⑥::트리메토프림."]),
     ], cols=3)
 
-SET("E · 진핵 미생물 (원충 · 진균)",
+SET("F · 진핵 미생물 (원충 · 진균)",
     ["Trypanosoma brucei", "Trypanosoma cruzi", "Giardia", "Entamoeba histolytica", "Plasmodium", "Toxoplasma gondii",
      "Mucor indicus", "Candida albicans", "Cryptococcus neoformans", "Malassezia", "Sporothrix schenckii"],
     [
@@ -181,10 +205,21 @@ for _s in SETS:
                 keys = [e for e in rest if e.startswith("KEY|")]
                 _q["exp"] = [e for e in rest if not e.startswith("KEY|")] + [f"X|{nums}::{txt}."] + keys
 
+# 시험 구성(바이러스 16 · 항생물질 24 · 진핵 5)에 맞춰 문항 수 조정
+_DROP = {"C": ["아미노페니실린을 모두"], "D": ["폴리믹신 E를 1개"], "E": ["메톡시 3개와 피리미딘"],
+         "F": ["체체파리가", "핵이 2개이고", "혈변 설사를", "고양이 분변으로"]}
+for _s in SETS:
+    for _k in _DROP.get(_s["title"][0], []):
+        _n = len(_s["qs"])
+        _s["qs"] = [q for q in _s["qs"] if _k not in q["q"]]
+        assert len(_s["qs"]) == _n - 1, _k
+assert [len(_s["qs"]) for _s in SETS] == [8, 8, 8, 8, 8, 5], [len(_s["qs"]) for _s in SETS]
+
 # 정답이 보기 순서대로 나오지 않게 세트마다 문항 순서를 섞음(고정 순서)
-_PERMS = [[3, 7, 0, 5, 2, 8, 1, 6, 4], [6, 2, 8, 0, 4, 1, 7, 3, 5], [4, 0, 6, 2, 8, 1, 3, 7, 5],
-          [7, 1, 5, 3, 0, 8, 2, 6, 4], [2, 6, 0, 8, 4, 1, 7, 3, 5]]
-for _s, _p in zip(SETS, _PERMS):
+import random as _r
+for _i, _s in enumerate(SETS):
+    _p = list(range(len(_s["qs"])))
+    _r.Random(11 + _i).shuffle(_p)
     _s["qs"] = [_s["qs"][i] for i in _p]
 
 K.render_sets(sec_title="통합모의고사")

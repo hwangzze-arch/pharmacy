@@ -6,16 +6,20 @@ import core
 m = importlib.import_module("f_mock_final")
 probs = [h for k, h in core.PAGES if re.search(r'class="kicker">세트 \d+</div>', h)]
 anss = [h for k, h in core.PAGES if re.search(r'class="kicker">세트 \d+ 해설</div>', h)]
-assert len(probs) == len(anss) == len(m.SETS) == 5
+assert len(probs) == len(anss) == len(m.SETS) == 6
 nq = sum(len(s["qs"]) for s in m.SETS)
+_starts, _c = [], 1
+for _s in m.SETS:
+    _starts.append(_c); _c += len(_s["qs"])
 grid = "".join(
     f'<tr><td><b>{s["title"].split(" · ")[0]}</b></td><td>{s["title"].split(" · ", 1)[1]}</td>' +
-    "".join(f'<td>{(si - 1) * 9 + qi}</td>' for qi in range(1, 10)) + "</tr>"
-    for si, s in enumerate(m.SETS, 1))
+    f'<td>{st}~{st + len(s["qs"]) - 1}</td></tr>'
+    for st, s in zip(_starts, m.SETS))
 CIR = core.MARKS["circle"]
 key = "".join(
     f'<tr><td><b>{s["title"].split(" · ")[0]}</b></td>' +
-    "".join(f'<td>{" ".join(CIR[a] for a in q["ans"])}</td>' for q in s["qs"]) + "</tr>"
+    "".join(f'<td>{" ".join(CIR[a] for a in q["ans"])}</td>' for q in s["qs"]) +
+    "".join("<td></td>" for _ in range(8 - len(s["qs"]))) + "</tr>"
     for s in m.SETS)
 extra = """.bookcover{display:flex;flex-direction:column;justify-content:center;padding:16mm 22mm;background:#fbf8fd}
 .bookcover .k{color:#7a1fb0;font-weight:700;font-size:13px;letter-spacing:.08em}
@@ -25,30 +29,31 @@ extra = """.bookcover{display:flex;flex-direction:column;justify-content:center;
 from bookcover import cover2v
 _t = [s["title"] for s in m.SETS]
 pages = [cover2v(
-    "기말 대비", "통합모의고사", "실제 형식 그대로 — 보기 11개 · 20개 섞어서",
-    "바이러스 → β-락탐 구조 → 정균 → 구조(3~5편) → 진핵 미생물",
-    [f"5세트 · {nq}문항", "구조 20지선다 2세트", "정균 20지선다 1세트", "부정형 없음", "녹취록 17개 기준"],
-    ['<span class="r">범위 = 바이러스 뒤 부분 + 항생제 1~5편 + 진핵 미생물</span> · 시험 <b>12/11(금) 17시, 217호</b>.',
+    "기말 대비", "통합모의고사", "바이러스 16 · 항생물질 24 · 진핵 5",
+    "바이러스 ① → 바이러스 ② → β-락탐 구조 → 정균 → 구조(3~5편) → 진핵 미생물",
+    [f"6세트 · {nq}문항", "바이러스 16", "항생물질 24", "진핵 미생물 5", "20지선다 3세트", "부정형 없음"],
+    ['<span class="r">시험 구성 = 바이러스 16 + 항생물질 24 + 진핵 미생물 5 = 45문항</span> · <b>12/11(금) 17시, 217호</b>.',
      "교수님 예고: <b>구조 + 보기 ~20개</b>(항녹농균 · 세파마이신) · <b>정균</b>은 박스에서 골라내기 · 부정형 X.",
-     "각 편 <b>사실 목록에 있는 것만</b> 출제 · 시간 재고 한 번에 → 7쪽 정답표로 채점.",
+     "각 편 <b>사실 목록·요약에 있는 것만</b> 출제 · 시간 재고 한 번에 → 정답표로 채점.",
      "★ = 교수님이 시험·국시 출제를 직접 말한 것."],
-    [("A", "바이러스 (뒤 부분) · 보기 11", "Virus", "2"),
-     ("B", "★ β-락탐 구조 · 보기 20", "Structures", "3"),
-     ("C", "★ 정균 · 작용 위치 · 보기 20", "Bacteriostatic", "4"),
-     ("D", "★ 단백질·핵산·항진균 구조 · 보기 20", "Structures", "5"),
-     ("E", "진핵 미생물 · 보기 11", "Eukaryotes", "6"),
-     ("✓", "정답표 · 해설", "Answer key", "7")],
-    [(nq, "문항<br>5세트 × 9"), ("20", "지선다<br>3세트"), ("11", "지선다<br>2세트"), ("12/11", "시험<br>금 17시")],
-    [("구조 20지선다", "항녹농균 · 세파마이신 · 카바페넴 · 폴리엔 · 플루사이토신"),
-     ("정균 20지선다", "STT LCM + 스펙티노마이신 · 30S/50S"),
-     ("바이러스", "광견병 · HTLV-1 · 인플루엔자 신약 · 리토나비어"),
-     ("진핵 미생물", "말라리아 · 수면병 · 칸디다 · 크립토코커스")],
+    [("A", "바이러스 ① 파라믹소·랍도·번야·인플루엔자", "1~8", "2"),
+     ("B", "바이러스 ② 항바이러스제·레트로·HBV", "9~16", "3"),
+     ("C", "★ β-락탐 구조 · 보기 20", "17~24", "4"),
+     ("D", "★ 정균 · 작용 위치 · 보기 20", "25~32", "5"),
+     ("E", "★ 단백질·핵산·항진균 구조 · 보기 20", "33~40", "6"),
+     ("F", "진핵 미생물 · 보기 11", "41~45", "7"),
+     ("✓", "정답표 · 해설", "Answer key", "8")],
+    [("16", "바이러스<br>2세트"), ("24", "항생물질<br>20지선다 3세트"), ("5", "진핵 미생물<br>1세트"), ("12/11", "시험<br>금 17시")],
+    [("바이러스 16", "광견병 · 홍역 · 한타 · 인플루엔자 약 · '라테' · HBsAg"),
+     ("구조 20지선다", "항녹농균 · 세파마이신 · 카바페넴 · 폴리엔 · 플루사이토신"),
+     ("정균 20지선다", "STT LCM + 스펙티노마이신 · 30S/50S · 작용 위치"),
+     ("진핵 미생물 5", "말라리아 · 칸디다 · 크립토코커스 · 스포로트릭스")],
     "근거: 기말_사실목록_항생제1~5 · 진핵미생물 · 바이러스 편 요약 · 녹취록 수업1~17", t2_size=80)]
 import re as _re
-_L = "ABCDE"
+_L = "ABCDEF"
 pages += [_re.sub(r'class="kicker">세트 (\d+)</div>', lambda mm: f'class="kicker">세트 {_L[int(mm.group(1))-1]}</div>', p, 1) for p in probs]
 pages.append(f'''<section class="page bookcover"><div class="k">여기부터 채점</div><h1>정답표 · <span>해설</span></h1>
-<table class="t"><thead><tr><th>세트</th>{"".join(f"<th>{i}</th>" for i in range(1, 10))}</tr></thead><tbody>{key}</tbody></table>
+<table class="t"><thead><tr><th>세트</th>{"".join(f"<th>{i}</th>" for i in range(1, 9))}</tr></thead><tbody>{key}</tbody></table>
 <div class="sub" style="margin-top:3mm">자세한 해설은 다음 쪽부터 (세트 순서 동일)</div></section>''')
 pages += [_re.sub(r'class="kicker">세트 (\d+) 해설</div>', lambda mm: f'class="kicker">{_L[int(mm.group(1))-1]} 해설</div>', p, 1) for p in anss]
 css = open(os.path.join(os.path.dirname(__file__), "style.css"), encoding="utf-8").read()
