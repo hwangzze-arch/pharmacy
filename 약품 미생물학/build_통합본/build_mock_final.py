@@ -63,7 +63,7 @@ pages = [cover2v(
     [("바이러스 16", "광견병 · 홍역 · 한타 · 인플루엔자 약 · '라테' · HBsAg"),
      ("구조 20지선다", "항녹농균 · 세파마이신 · 카바페넴 · 폴리엔 · 플루사이토신"),
      ("정균 20지선다", "STT LCM + 스펙티노마이신 · 30S/50S · 작용 위치"),
-     ("진핵 미생물 5", "말라리아 · 칸디다 · 크립토코커스 · 스포로트릭스")],
+     ("진핵 미생물 5", "말라리아 · 톡소플라즈마 · 칸디다 · 크립토코커스")],
     "근거: 기말_사실목록_항생제1~5 · 진핵미생물 · 바이러스 편 요약 · 녹취록 수업1~17", t2_size=80)]
 import re as _re
 _L = "ABCDEF"
@@ -88,6 +88,8 @@ for _i, (_s, _a) in enumerate(zip(m.SETS, anss)):
     if len(_s["box"]) == 20:
         lab = " · ".join(f'{CIR20[k]} {NAMES.get(t[4:], t[4:]) if t.startswith("img:") else t}' for k, t in enumerate(_s["box"]))
         anss[_i] = _a.replace('<div class="sbody anspage">', f'<div class="sbody anspage"><div class="boxmap"><b>보기 대응</b> {lab}</div>', 1)
+# 20지선다 오답 묶음 줄: 앞의 전체 번호(빨강)와 뒤 그룹 번호가 겹치므로 앞쪽 전체 번호는 숨김
+anss = [_re.sub(r'<b class="lab">[①-⑳]+</b>(?=[①-⑳])', '', a) for a in anss]
 pages += [_re.sub(r'class="kicker">세트 (\d+) 해설</div>', lambda mm: f'class="kicker">{_L[int(mm.group(1))-1]} 해설</div>', p, 1) for p in anss]
 css = open(os.path.join(os.path.dirname(__file__), "style.css"), encoding="utf-8").read()
 body = "\n".join(p.replace('<section class="page', f'<section data-pn="{i + 1}" class="page', 1) for i, p in enumerate(pages))
