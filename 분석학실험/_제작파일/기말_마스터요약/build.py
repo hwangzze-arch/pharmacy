@@ -14,6 +14,7 @@ NOTE_HD = '<div class="mynote"><div class="nt">✍️ 내 필기</div>'
 FOOT = "의약품분석학 실험 (약학실험II) · 기말 대비 마스터 — 실험 1~7"
 
 CSS = r"""
+.page{word-break:keep-all;overflow-wrap:break-word;}
 @page { size: 297mm 210mm; margin: 0; }
 :root{
  --paper:#fbf9f4; --ink:#2c3038; --muted:#6c7280; --line:#e4dfd3;
@@ -211,7 +212,8 @@ for e in ENTRIES:
         r["c" if e["t"] == "c" else "q"].append(cn if e["t"] == "c" else qn)
 html = "".join(pages).replace("{TOTAL}", str(len(pages)))
 for pk, r in rng.items():
-    s = f'p.{r["p"][0]}–{r["p"][1]} · 개념 {min(r["c"]):02d}–{max(r["c"]):02d} · 문제 {min(r["q"]):02d}–{max(r["q"]):02d}' if r["c"] and r["q"] else f'p.{r["p"][0]}–{r["p"][1]}'
+    rg = lambda xs: f'{min(xs):02d}' if min(xs) == max(xs) else f'{min(xs):02d}–{max(xs):02d}'
+    s = f'p.{r["p"][0]}–{r["p"][1]} · 개념 {rg(r["c"])} · 문제 {rg(r["q"])}' if r["c"] and r["q"] else f'p.{r["p"][0]}–{r["p"][1]}'
     html = html.replace("{R:" + pk + "}", s)
     html = html.replace("{S:" + pk + "}", str(r["p"][0]))
 import re

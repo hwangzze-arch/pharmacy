@@ -14,6 +14,7 @@ NOTE_HD = '<div class="mynote"><div class="nt">✍️ 내 필기</div>'
 FOOT = "의약품분석학 실험 (약학실험II) · 기말 모의고사 (20문항 · 60분)"
 
 CSS = r"""
+.page{word-break:keep-all;overflow-wrap:break-word;}
 @page { size: 297mm 210mm; margin: 0; }
 :root{
  --paper:#fbf9f4; --ink:#2c3038; --muted:#6c7280; --line:#e4dfd3;
