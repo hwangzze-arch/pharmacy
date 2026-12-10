@@ -5,7 +5,6 @@
 사용: python3 build_problems.py  → out.html → node render.js <pdf>"""
 import os, re, importlib
 import core
-from hidecount import hide_counts
 
 MODS = [("f_virus", "바이러스"), ("f_abx1", "항생제 1편"), ("f_abx2", "항생제 2편"), ("f_abx3", "항생제 3편"),
         ("f_abx4", "항생제 4편"), ("f_abx5", "항생제 5편"), ("f_euk", "진핵 미생물")]
@@ -56,7 +55,6 @@ CSS_EXTRA = """
 """
 
 all_q, all_a, info = [], [], []
-_GQ = [0]
 for mod, label in MODS:
     del core.PAGES[:]
     del core.TOC[:]
@@ -79,10 +77,7 @@ for mod, label in MODS:
             b = f'<div class="ansitem"><div class="ansrow"><span class="num">{qi}.</span>'
             assert ha.count(b) == 1, (mod, si, qi)
             ha = ha.replace(b, f'<div class="ansitem mustq"><div class="ansrow"><span class="num">{qi}.</span>{BADGE}', 1)
-        # 실제 시험처럼 약 15%만 개수 표시 (전체 문항 번호 기준 7개 중 1개꼴, 고정)
-        _keep = {qi for qi in range(1, len(s["qs"]) + 1) if (_GQ[0] + qi) % 7 == 0}
-        all_q.append(hide_counts(hp, {qi: len(q["ans"]) for qi, q in enumerate(s["qs"], 1)}, _keep))
-        _GQ[0] += len(s["qs"])
+        all_q.append(hp)  # 문제만 통합본은 각 편 그대로 개수 표시 유지(사용자 요청 12/10)
         all_a.append(ha)
         info.append((mod, label, si, s))
 
@@ -93,7 +88,6 @@ for idx, (mod, label, si, s) in enumerate(info):
         if (mod, si, qi) in MUST:
             why, src = MUST[(mod, si, qi)]
             qt = re.sub(r"<[^>]+>", "", q["q"]).replace("★ ", "")
-            qt = re.sub(r"\s*\(\d+개\)", "", re.sub(r"\d+개 고르시오", "모두 고르시오", qt))
             must_rows.append((idx, label, f"세트 {si}-{qi}", qt, why, src))
 PER = 8
 chunks = [must_rows[i:i + PER] for i in range(0, len(must_rows), PER)]
