@@ -2,9 +2,10 @@
 """기말 통합모의고사 PDF: 표지 → 문제 6쪽 → 정답표 → 정답·해설 6쪽 → out.html"""
 import os, re, importlib
 import core
+from hidecount import hide_counts
 
 m = importlib.import_module("f_mock_final")
-probs = [h for k, h in core.PAGES if re.search(r'class="kicker">세트 \d+</div>', h)]
+probs = [hide_counts(h) for k, h in core.PAGES if re.search(r'class="kicker">세트 \d+</div>', h)]
 anss = [h for k, h in core.PAGES if re.search(r'class="kicker">세트 \d+ 해설</div>', h)]
 assert len(probs) == len(anss) == len(m.SETS) == 6
 nq = sum(len(s["qs"]) for s in m.SETS)
