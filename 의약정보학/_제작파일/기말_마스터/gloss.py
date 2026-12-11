@@ -69,8 +69,8 @@ _TERMS = sorted(G, key=lambda x: -len(x[0]))
 
 def _pat(t):
     if re.fullmatch(r"[A-Za-z][A-Za-z0-9 .\-]*", t):
-        return re.compile(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9])")
-    return re.compile(re.escape(t))
+        return re.compile(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9])(?!\s*\()")
+    return re.compile(re.escape(t) + r"(?!\s*\()")
 
 
 _P = [(t, g, _pat(t)) for t, g in _TERMS]

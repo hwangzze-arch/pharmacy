@@ -4,14 +4,14 @@ COVER = """
 <h1>의약정보학<br>기말고사 통합<br>마스터 노트</h1>
 <div class="s">PubMed 결과 관리 → EndNote → DLE 12단계 → 연구 설계 · 통계 → 비뚤림 · 타당성</div>
 <div class="pills"><span class="pill">상세요약</span><span class="pill">개념문제 {NQ}</span><span class="pill">서술형 모범답안 8</span><span class="pill">선배 족보 반영</span><span class="pill">녹취록 3회 반영</span><span class="pill">빈칸 정답 · 암기카드</span></div>
-<div class="note"><span class="r">기말 범위 = PubMed(2) + EndNote + Drug literature evaluation</span> · 강의계획서 기준, 성적의 50%.<br>
+<div class="note"><span class="r">기말 범위 = PubMed(2) + EndNote + Drug literature evaluation</span> · 강의계획서상 <b>12/18(금) 기말시험</b>, 성적의 <b>35%</b>.<br>
 형식: 중간고사와 같다면 <b>20문항 = 객관식 15 · 단답 1 · 서술 4</b> (10/22 중간 실제 구성).<br>
 각 장은 <b>요약 페이지 → 개념문제 페이지</b> 순서, 마지막에 <b>서술형 모범답안</b>과 <b>암기카드</b>.<br>
 선배 족보에 나온 문항은 「기출 복기」, 녹취록에서 강조한 건 「교수님 강조」로 표시했어.</div>
 <div class="stat">
  <div><b>67</b><span>슬라이드<br>EndNote 19 +<br>DLE 48</span></div>
  <div><b>14</b><span>족보 기말 주제<br>전부 문항으로 매칭</span></div>
- <div><b>{NQ}</b><span>개념문제<br>서술형 7 포함</span></div>
+ <div><b>{NQ}</b><span>개념문제<br>서술형 4 포함</span></div>
  <div><b>8</b><span>서술형<br>모범답안 틀</span></div>
 </div>
 <div class="toc"><div class="h">CONTENTS</div>
@@ -68,7 +68,7 @@ P = [
 <tr><td>EndNote — Reference 수집 Filter import 순서</td><td>★★★</td><td>p.{P:ENDNOTE ③}</td><td>Q8 · 서술</td></tr>
 <tr><td>EndNote — Direct input의 저자정보 입력</td><td>★★★</td><td>p.{P:ENDNOTE ③}</td><td>Q9</td></tr>
 <tr><td>EndNote — PDF import</td><td>★★</td><td>p.{P:ENDNOTE ③}</td><td>Q10</td></tr>
-<tr><td>Research Article — NCI grade &gt;2 OM (교수님 EGF 논문)</td><td>★★★</td><td>p.{P:RESEARCH ARTICLE}</td><td>Q34–36</td></tr>
+<tr><td>Research Article — NCI grade &gt;2 OM (교수님 EGF 논문)</td><td>★★★</td><td>p.{P:RESEARCH ARTICLE}</td><td>Q34–35</td></tr>
 <tr><td>DLE form — Abstract 글자수</td><td>★★★</td><td>p.{P:DLE ③}</td><td>Q19</td></tr>
 <tr><td>DLE form — Introduction에 필요한 항목 서술</td><td>★★★</td><td>p.{P:DLE ③}</td><td>Q20 · 서술</td></tr>
 <tr><td>DLE form — 더 꼼꼼하게 확인해야 하는 연구 대상</td><td>★★</td><td>p.{P:DLE ④}</td><td>Q22</td></tr>
