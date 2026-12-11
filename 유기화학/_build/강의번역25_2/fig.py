@@ -5,6 +5,7 @@ from rdkit.Chem import AllChem
 from rdkit.Chem.Draw import rdMolDraw2D
 
 PINK = (0.93, 0.33, 0.61)
+BW = False  # True면 흑백 구조식(원자 색·강조 없음)
 
 
 def mol(smiles):
@@ -59,8 +60,12 @@ def _stretch(m, f=0.6):
 
 def svg(smiles, w=150, h=95, scale=22):
     m, hl = mol(smiles)
+    if BW:
+        hl = []
     if not hl:
         m = _abbr(m)
+        if any(a.HasProp("atomLabel") and a.GetProp("atomLabel") == "NCO" for a in m.GetAtoms()):
+            w += 34  # N=C=O 글자는 RDKit 폭 계산에 안 잡혀 양끝이 잘림
     for a in m.GetAtoms():  # 빈 자리(*) = 치환기 R
         if a.GetAtomicNum() == 0 and not a.HasProp("atomLabel"):
             a.SetProp("_displayLabel", "R"); a.SetProp("_displayLabelW", "R")
@@ -76,6 +81,8 @@ def svg(smiles, w=150, h=95, scale=22):
     o.maxFontSize = 13
     o.additionalAtomLabelPadding = 0.08
     o.highlightRadius = 0.32
+    if BW:
+        o.useBWAtomPalette()
     kw = {}
     if hl:
         kw = dict(highlightAtoms=hl, highlightAtomColors={i: PINK for i in hl}, highlightBonds=[])

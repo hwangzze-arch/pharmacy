@@ -12,8 +12,8 @@ FONTS = "../강의번역/fonts"
 FONT = "".join(f"@font-face{{font-family:'NotoKR';font-weight:{w};src:url({FONTS}/noto-sans-kr-{s}-{w}-normal.woff2) format('woff2');}}"
                for s in ("korean", "latin", "latin-ext") for w in (400, 500, 700))
 CHN = {22: "22장 · 카보닐 α-치환 반응", 23: "23장 · 카보닐 축합 반응", 24: "24장 · 아민", 25: "25장 · 탄수화물"}
-CHC = {22: "#7048e8", 23: "#d6336c", 24: "#e8590c", 25: "#0c8599"}
-CHS = {22: "#f3f0ff", 23: "#fff0f6", 24: "#fff4e6", 25: "#e3fafc"}
+CHC = {c: "#5f3dc4" for c in (22, 23, 24, 25)}  # 전체_문제정답집처럼 보라 한 가지
+CHS = {c: "#f3f0ff" for c in (22, 23, 24, 25)}
 SRC = {"칠판1": "s1", "칠판2": "s2", "11/27 칠판": "s1", "예상": "sx", "시약": "s2"}
 PRI = {1: "★★★ 꼭", 2: "★★ 중요", 3: "★ 여유"}
 
@@ -27,9 +27,8 @@ CSS = FONT + """
 .no{color:var(--c);font-weight:800;font-size:30px;line-height:1;letter-spacing:-1px}
 .hd h1{font-size:25px;margin:0;font-weight:800;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1f2433}
 .tag{font-size:12px;border-radius:12px;padding:3px 11px;background:var(--cs);color:var(--c);font-weight:600;white-space:nowrap}
-.src{font-size:12px;font-weight:700;border-radius:12px;padding:3px 10px;color:#fff;background:#495057;white-space:nowrap}
-.src.s1{background:#f76707} .src.s2{background:#d6336c} .src.sx{background:#1971c2}
-.pr{font-size:13px;font-weight:800;color:#f08c00;white-space:nowrap}
+.src{font-size:12px;font-weight:600;border-radius:12px;padding:2px 10px;color:#495057;background:#fff;border:1px solid #ced4da;white-space:nowrap}
+.pr{font-size:13px;font-weight:700;color:#868e96;white-space:nowrap}
 .body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.25fr;gap:14px;margin-top:10px}
 .card{background:#fff;border-radius:14px;padding:12px 15px;display:flex;flex-direction:column;min-height:0;overflow:hidden;box-shadow:0 1px 4px rgba(60,40,140,.10);border:1px solid #ebe7fb}
 .lb{display:inline-block;font-size:13px;font-weight:800;border-radius:8px;padding:3px 11px;margin-bottom:8px;align-self:flex-start}
@@ -38,20 +37,21 @@ CSS = FONT + """
 .zone{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#fafaff;border-radius:12px;padding:8px;overflow:hidden}
 .zone .mz,.az .mz{display:inline-block}
 .my{flex:none;margin-top:9px;border-top:1.5px dashed #d0c8f5;padding-top:7px;font-size:13px;color:#9775fa;height:40px}
-.ans{flex:none;background:#0ca678;color:#fff;font-weight:700;border-radius:10px;padding:8px 14px;font-size:16.5px;line-height:1.5}
-.ans b{color:#fff3bf}
+.ans{flex:none;background:#f4fbf7;color:#1f2433;font-weight:700;border-radius:8px;border-left:4px solid #0ca678;padding:8px 14px;font-size:16.5px;line-height:1.5}
+.ans b{color:#1f2433}
 .az{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6px 0}
 .st{flex:none;margin:2px 0 0 0;padding:0;list-style:none;counter-reset:s;font-size:15.5px;line-height:1.6}
 .st li{counter-increment:s;position:relative;padding-left:30px;margin-bottom:4px}
 .st li::before{content:counter(s);position:absolute;left:0;top:2px;width:21px;height:21px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.st b{color:#c2255c}
-.sim{flex:none;margin-top:7px;background:#fff9db;border-radius:8px;padding:5px 11px;font-size:13.5px;color:#5c4400;line-height:1.55} .sim b{color:#5c4400}
+.st b{color:#1f2433}
+.sim{flex:none;margin-top:7px;background:#f8f9fa;border-radius:8px;padding:5px 11px;font-size:13.5px;color:#495057;line-height:1.55} .sim b{color:#343a40}
 .ft{position:absolute;left:11mm;right:11mm;bottom:3.5mm;display:flex;justify-content:space-between;font-size:10px;color:#adb5bd}
 .rx{display:flex;align-items:center;flex-wrap:nowrap;gap:4px;margin:4px 0}
 .rx .mol svg{display:block} .rx .tx{font-size:14px;padding:0 4px;white-space:nowrap;font-weight:600;color:#343a40}
 .rx .tx b{font-size:15px}
-.qm{color:#e03131;font-size:28px !important;font-weight:800}
-.arw{display:inline-flex;flex-direction:column;align-items:center;min-width:66px;font-size:12px;line-height:1.25;color:var(--c);font-weight:600;padding:0 4px;white-space:nowrap}
+.qm{color:#5f3dc4;font-size:28px !important;font-weight:800}
+.blank{display:inline-block;color:#5f3dc4;font-size:15px;border:1.5px solid #5f3dc4;border-radius:5px;padding:0 7px}
+.arw{display:inline-flex;flex-direction:column;align-items:center;min-width:66px;font-size:12px;line-height:1.25;color:#343a40;font-weight:500;padding:0 4px;white-space:nowrap}
 .arw .al{display:block;width:100%;height:0;border-top:1.4px solid #343a40;position:relative;margin:2px 0}
 .arw .al::after{content:'';position:absolute;right:-1px;top:-4.6px;border-left:7px solid #343a40;border-top:4px solid transparent;border-bottom:4px solid transparent}
 .molrow{display:flex;align-items:flex-end;gap:12px}
@@ -112,9 +112,9 @@ def cover(total):
 <div class="top"><div><h1>칠판 · 유사 · 예상 문제<br><em>통합 문제 &amp; 정답집</em></h1><div class="sb">왼쪽 문제 · 오른쪽 정답과 풀이 · 모든 구조식 수록 · 삼성노트 가로형 · 총 {len(L)}문제 · {total}쪽</div></div>
 <div class="chips">{"".join(f'<div class="chip" style="background:{CHC[c]}"><b>{sum(1 for q in L if q["ch"] == c)}</b>{c}장</div>' for c in (22, 23, 24, 25))}</div></div>
 <div class="grid"><div class="box"><h3>이렇게 쓰세요</h3>① 오른쪽을 가리고 왼쪽 문제를 직접 풀어 보기 → ② 정답과 단계별 풀이로 확인 → ③ 🔗 출처·유사 칸의 문제로 한 번 더<br><br>
-<h3>무엇이 들어 있나</h3>• <b style="color:#f76707">칠판1</b> 11/27 칠판 문제 · <b style="color:#d6336c">칠판2</b> 12/11 마지막 수업 칠판 — 교수님이 고른 반응 {n1}문제<br>
-• <b>원서·과제</b> 칠판과 같은 원리의 원서 예제·본문 문제·과제<br>• <b style="color:#1971c2">예상</b> 칠판 반응을 출발물질·시약만 바꾼 변형 {nx}문제<br>• ★★★ 꼭 / ★★ 중요 / ★ 여유 — 칠판·강조 기준 우선순위<br><br>
-<h3>12/11 교수님 말씀</h3>• 범위 22–25장 · <b>22·23·24장 각 3문제, 25장 2문제</b><br>• “똑같은 문제가 나온다는 건 아니고 예시” — 같은 반응, 다른 분자<br>• 24장 “NCO 중간체 기억” · 헤테로고리 “염기성 정도만” · 25장 “번호 매기기 · 이 정도만 알아도 충분”<br>• 기말 12/18(금) 10:00 과기 2관 · 맨 뒤에 정답 한눈에</div>
+<h3>무엇이 들어 있나</h3>• <b>칠판1</b> 11/27 칠판 문제 · <b>칠판2</b> 12/11 마지막 수업 칠판 — 교수님이 고른 반응 {n1}문제<br>
+• <b>원서·과제</b> 칠판과 같은 원리의 원서 예제·본문 문제·과제<br>• <b>예상</b> 칠판 반응을 출발물질·시약만 바꾼 변형 {nx}문제<br>• ★★★ 꼭 / ★★ 중요 / ★ 여유 — 칠판·강조 기준 우선순위<br><br>
+<h3>12/11 교수님 말씀</h3>• 범위 22–25장 · <b>22·23·24장 각 3문제, 25장 2문제</b><br>• “똑같은 문제가 나온다는 건 아니고 예시” — 같은 반응, 다른 분자<br>• 24장 “NCO 중간체 기억” · 헤테로고리 “염기성 정도만” · 25장 “번호 매기기 · 이 정도만 알아도 충분”<br>• 기말 12/18(금) 10:00 과기 2관 · 맨 뒤에 정답 한눈에<br>• 여기 없는 과제(23-69 다단계 합성 · 리피토 · 크라자티)는 기존 <b>전체_문제정답집</b>으로 복습</div>
 <div class="box"><h3>문항 총목차</h3><div class="toc">{"".join(rows)}</div></div></div>
 <div class="ft"><span>약품유기화학 2 · 기말 대비 칠판·유사·예상 문제 통합 정답집</span><span>1 / {total}</span></div></section>'''
 
