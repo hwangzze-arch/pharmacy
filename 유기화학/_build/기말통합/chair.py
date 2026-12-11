@@ -10,7 +10,7 @@ RING = [1, 2, 3, 4, 5, "O"]
 NB = {1: (2, "O"), 2: (1, 3), 3: (2, 4), 4: (3, 5), 5: (4, "O")}
 
 
-def CHR(c1, c2, c3, c4, c5=("CH₂OH", ""), cap="", w=240, h=170, col="#222"):
+def CHR(c1, c2, c3, c4, c5=("CH₂OH", ""), cap="", w=240, h=186, col="#222"):
     S, ox0, oy0 = 1.0, 48, 40
     P = {k: (ox0 + x * S, oy0 + y * S) for k, (x, y) in BASE.items()}
     t = lambda x, y, s, a="middle": f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{a}" font-size="12" fill="{col}" stroke="#fff" stroke-width="3" paint-order="stroke" font-family="NotoKR,sans-serif">{s}</text>'

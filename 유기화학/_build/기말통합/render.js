@@ -4,6 +4,8 @@ const path = require('path');
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1372, height: 873 } });
   await p.goto('file://' + path.join(__dirname, 'index.html')); await p.evaluate(() => document.fonts.ready);
   const rep = await p.evaluate(() => {
+    // 정답 칸: 화살표 사이에 낀 구조식 = 중간체 상자
+    document.querySelectorAll('.card.a .rx > .mol').forEach(m => { const a = m.previousElementSibling, b = m.nextElementSibling; if (a && b && a.classList.contains('arw') && b.classList.contains('arw')) m.classList.add('mid'); });
     const out = [];
     const fit1 = (pz) => { const mz = pz.querySelector('.mz'); mz.style.zoom = 1; const r = mz.getBoundingClientRect();
       const z = Math.min(2.1, (pz.clientWidth - 6) / r.width, (pz.clientHeight - 4) / r.height); mz.style.zoom = z; return z; };

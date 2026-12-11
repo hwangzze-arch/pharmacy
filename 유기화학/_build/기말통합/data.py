@@ -9,6 +9,7 @@ import fig as _fig, parts as _parts  # noqa: E402
 from chair import CHR  # noqa: E402
 _fig.BW = True  # 구조식 흑백 (원자 색·분홍 강조 없음)
 _parts.HLC = _parts.CAPC = "#495057"
+_parts.FPCOL = True
 
 Q_ = ('t', '<b class="qm">?</b>')
 
