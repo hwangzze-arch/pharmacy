@@ -85,8 +85,27 @@ def svg(smiles, w=150, h=95, scale=22):
     if hl:
         kw = dict(highlightAtoms=hl, highlightAtomColors={i: ((1.0, 0.80, 0.80) if BW else PINK) for i in hl}, highlightBonds=[])
     d.DrawMolecule(m, **kw)
+    tags = ""
+    if hl and BW:  # 옛 정답집처럼 빨간 태그 'H ×n' + 점선
+        cs = [d.GetDrawCoords(i) for i in range(m.GetNumAtoms())]
+        cy = sum(p.y for p in cs) / len(cs)
+        placed = []
+        for i in hl:
+            at = m.GetAtomWithIdx(i); n = at.GetTotalNumHs(); p = d.GetDrawCoords(i)
+            lab = "H (O–H)" if at.GetSymbol() == "O" else f"H ×{n}"
+            tw = 7 + 5.2 * len(lab)
+            b0 = -20 if p.y <= cy else 20
+            for dy in (b0, b0 * 1.85, -b0, -b0 * 1.85, b0 * 2.7):  # 이미 놓인 태그와 겹치지 않는 자리
+                if all(abs(p.x - qx) > (tw + qw) / 2 + 2 or abs(p.y + dy - qy) > 14 for qx, qy, qw in placed):
+                    break
+            placed.append((p.x, p.y + dy, tw))
+            tags += (f'<line x1="{p.x:.1f}" y1="{p.y:.1f}" x2="{p.x:.1f}" y2="{p.y + dy - (6.5 if dy > 0 else -6.5):.1f}" stroke="#e03131" stroke-width="0.8" stroke-dasharray="2,1.5"/>'
+                     f'<rect x="{p.x - tw / 2:.1f}" y="{p.y + dy - 6.5:.1f}" width="{tw:.1f}" height="13" rx="6.5" fill="#fff5f5" stroke="#e03131" stroke-width="0.8"/>'
+                     f'<text x="{p.x:.1f}" y="{p.y + dy + 3:.1f}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#e03131" font-family="NotoKR,sans-serif">{lab}</text>')
     d.FinishDrawing()
     s = d.GetDrawingText()
+    if tags:
+        s = s.replace("</svg>", tags + "</svg>").replace("<svg ", '<svg style="overflow:visible;margin:26px 18px" ', 1)
     return s[s.index('<svg'):]
 
 

@@ -94,6 +94,11 @@ def MPAGE(badge, title, sub, part, body, order, q=False, id=None):
 
 HLC = "#e03131"  # 피셔 강조 상자 색
 CAPC = "#5f3dc4"  # 그림 아래 이름 색
+FPCOL = False  # True면 피셔 OH 빨강 · HO 파랑
+
+
+def _fc(x):
+    return ("#e03131" if x == "OH" else "#1c7ed6" if x == "HO" else "#222") if FPCOL else "#222"
 
 
 def FP(rows, top="CHO", bot="CH₂OH", hl=(), cap="", w=None):
@@ -120,8 +125,8 @@ def FP(rows, top="CHO", bot="CH₂OH", hl=(), cap="", w=None):
         if i in hl:
             out.append(f'<rect x="{cx - 24 - lw + 4}" y="{y - 11}" width="{48 + lw + rw - 8}" height="21" rx="3" fill="none" stroke="{HLC}" stroke-width="1.4"/>')
         out.append(f'<line x1="{cx - 20}" y1="{y}" x2="{cx + 20}" y2="{y}" stroke="#222" stroke-width="1"/>')
-        out.append(t(cx - 23, y + 4, a, "end"))
-        out.append(t(cx + 23, y + 4, b, "start"))
+        out.append(t(cx - 23, y + 4, a, "end", _fc(a)))
+        out.append(t(cx + 23, y + 4, b, "start", _fc(b)))
     out.append(t(cx, y0 + dy * (n + 1) + 2, bot))
     if cap:
         out.append(t(W / 2, H - 3, cap, c=CAPC))

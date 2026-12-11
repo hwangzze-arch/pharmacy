@@ -62,6 +62,9 @@ CSS = FONT + """
 .arw{display:inline-flex;flex-direction:column;align-items:center;min-width:62px;font-size:11px;line-height:1.3;color:#1e1b4b;font-weight:700;padding:0 4px;white-space:nowrap}
 .arw .al{display:block;width:100%;height:0;border-top:1.6px solid #5f3dc4;position:relative;margin:2px 0}
 .arw .al::after{content:'';position:absolute;right:-1px;top:-4.8px;border-left:8px solid #5f3dc4;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.pc{counter-reset:mi}
+.mol.mid{counter-increment:mi;position:relative;border:1.8px solid #20c997;border-radius:10px;background:#f3fdf8;padding:8px 6px 16px;margin:0 2px}
+.mol.mid::after{content:'중간체 ' counter(mi);position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:9.5px;font-weight:700;color:#087f5b;white-space:nowrap}
 .molrow{display:flex;align-items:flex-end;gap:12px}
 .mol{display:inline-block;vertical-align:middle}
 .cv .top{display:flex;align-items:flex-end;gap:24px}
