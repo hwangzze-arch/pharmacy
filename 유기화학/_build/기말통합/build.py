@@ -2,6 +2,10 @@
 """기말 통합 문제·정답집 (CH22-25_약품유기화학2_전체_문제정답집 형식: 왼쪽 문제 / 오른쪽 정답·풀이). python3 build.py → index.html → node render.js out.pdf"""
 import os, html
 from data import L
+from ub import UB
+for _p, _u in zip(L, UB):
+    _p['ub'] = _u
+assert len(UB) == len(L)
 
 D = os.path.dirname(os.path.abspath(__file__))
 FONTS = "../강의번역/fonts"
@@ -41,7 +45,7 @@ CSS = FONT + """
 .st li{counter-increment:s;position:relative;padding-left:30px;margin-bottom:4px}
 .st li::before{content:counter(s);position:absolute;left:0;top:2px;width:21px;height:21px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .st b{color:#c2255c}
-.sim{flex:none;margin-top:7px;background:#fff9db;border-radius:8px;padding:5px 11px;font-size:13.5px;color:#5c4400}
+.sim{flex:none;margin-top:7px;background:#fff9db;border-radius:8px;padding:5px 11px;font-size:13.5px;color:#5c4400;line-height:1.55} .sim b{color:#5c4400}
 .ft{position:absolute;left:11mm;right:11mm;bottom:3.5mm;display:flex;justify-content:space-between;font-size:10px;color:#adb5bd}
 .rx{display:flex;align-items:center;flex-wrap:nowrap;gap:4px;margin:4px 0}
 .rx .mol svg{display:block} .rx .tx{font-size:14px;padding:0 4px;white-space:nowrap;font-weight:600;color:#343a40}
@@ -89,7 +93,7 @@ def page(i, p, total):
 <div class="body"><div class="card q"><span class="lb">문제</span><div class="qt">{p["q"]}</div>
 <div class="zone"><div class="mz">{qr}</div></div><div class="my">✎ 나의 답</div></div>
 <div class="card a"><span class="lb">정답 · 풀이</span><div class="ans">{p["ans"]}</div>
-<div class="az"><div class="mz">{ar}</div></div><ol class="st">{steps}</ol>{f'<div class="sim">🔗 {p["sim"]}</div>' if p["sim"] else ""}</div></div>
+<div class="az"><div class="mz">{ar}</div></div><ol class="st">{steps}</ol>{f'<div class="sim">🔗 {p["sim"]}' + (f'<br>📘 <b>칠판1 풀이집 통합본</b> {p["ub"]}' if p.get("ub") else "") + '</div>' if p["sim"] else ""}</div></div>
 <div class="ft"><span>약품유기화학 2 · 기말 대비 칠판·유사·예상 문제 통합 정답집 · {CHN[p["ch"]]}</span><span>{i + 1} / {total}</span></div></section>'''
 
 
