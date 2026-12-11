@@ -84,3 +84,29 @@ P = [
    [("p", "임상 효과", "ARR = 대조−시험 · RRR = ARR/대조 · RR 코호트(률) · OR 환자-대조군(비) · NNT = 1/ARR(작을수록) · NNH(클수록) · 37쪽: 0.25·0.45·0.55·0.35·4"),
     ("p", "비뚤림·타당성·EGF", "설계 Selection/allocation · 연구자 Interviewer/funding · 환자 Hawthorne/recall · 방법 Measurement · 일반 Publication · 내적 = well designed / 외적 = generalizability · EGF: 1차 NCI grade ≥2 OM 실패")]]),
 ]
+
+# 중간고사와 같은 글자 크기에 맞춰 혼동 쌍·숫자 페이지를 나눔
+_new = []
+for _p in P:
+    if _p.get("pt") == "혼동 쌍":
+        _a, _b = _p["cols"]
+        _new += [dict(_p, g="g1", title="혼동 쌍 총정리 ① — PubMed · EndNote", cols=[_a]),
+                 dict(_p, g="g1", title="혼동 쌍 총정리 ② — DLE · 통계", cols=[_b])]
+    elif _p.get("pt") == "숫자·빈칸":
+        _a, _b = _p["cols"]
+        _new += [dict(_p, g="g2", title="꼭 외울 숫자 · EndNote 단어 빈칸", cols=[[_a[0]], [_a[1]]]),
+                 dict(_p, g="g1", title="DLE 슬라이드 빈칸 정답 한눈에 (정답본 기준)", cols=[_b])]
+    else:
+        _new.append(_p)
+P = _new
+
+# DLE 빈칸 정답표는 행이 많아 두 칸으로 나눔
+for _p in P:
+    if _p.get("title", "").startswith("DLE 슬라이드 빈칸 정답"):
+        _k, _t, _body = _p["cols"][0][0]
+        _rows = _body.split("<tr>")[1:]
+        _hdr, _rows = "<tr>" + _rows[0], ["<tr>" + r for r in _rows[1:]]
+        _h = (len(_rows) + 1) // 2
+        _mk = lambda rs: '<table class="t">' + _hdr + "".join(rs).replace("</table>", "") + "</table>"
+        _p["g"] = "g2"
+        _p["cols"] = [[(_k, _t, _mk(_rows[:_h]))], [(_k, _t + " (계속)", _mk(_rows[_h:]))]]
