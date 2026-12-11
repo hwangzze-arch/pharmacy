@@ -60,8 +60,6 @@ def _stretch(m, f=0.6):
 
 def svg(smiles, w=150, h=95, scale=22):
     m, hl = mol(smiles)
-    if BW:
-        hl = []
     if not hl:
         m = _abbr(m)
         if any(a.HasProp("atomLabel") and a.GetProp("atomLabel") == "NCO" for a in m.GetAtoms()):
@@ -85,7 +83,7 @@ def svg(smiles, w=150, h=95, scale=22):
         o.useBWAtomPalette()
     kw = {}
     if hl:
-        kw = dict(highlightAtoms=hl, highlightAtomColors={i: PINK for i in hl}, highlightBonds=[])
+        kw = dict(highlightAtoms=hl, highlightAtomColors={i: ((1.0, 0.80, 0.80) if BW else PINK) for i in hl}, highlightBonds=[])
     d.DrawMolecule(m, **kw)
     d.FinishDrawing()
     s = d.GetDrawingText()

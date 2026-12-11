@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """기말 모의고사 11문제 (22·23·24장 각 3, 25장 2) — 통합본과 겹치지 않는 '같은 반응, 다른 분자'. 앞: 시험지 / 뒤: 정답·풀이."""
-import os
+import os, re
 from data import P, R, Q_, ROW, FP, HW, CHR, GLU, MAN, mirror
 import importlib.util as _u
 _s = _u.spec_from_file_location("qbuild", os.path.join(os.path.dirname(os.path.abspath(__file__)), "build.py")); B = _u.module_from_spec(_s); _s.loader.exec_module(B)
@@ -94,18 +94,15 @@ P(25, ["모의"], "D/L 판정과 L 당의 하스", "D/L · 거울상",
 ]
 
 EX = """
-.ex .body{grid-template-columns:1fr}
-.ex .card.q{flex-direction:row;gap:16px}
-.ex .qcol{flex:1.05;display:flex;flex-direction:column;min-width:0}
-.ex .wcol{flex:1;border:2px dashed #d0c8f5;border-radius:12px;padding:10px 14px;color:#9775fa;font-size:14px;font-weight:600}
-.pts{font-size:13px;font-weight:700;color:#868e96}
+.ex1 .body{grid-template-columns:1.15fr 1fr}
+.wcol{background:#fff;border:2px dashed #d0bfff;border-radius:18px;padding:12px 16px;color:#9775fa;font-size:14px;font-weight:700}
 """
 
 
 def exam_page(i, p, total):
-    return f'''<section class="page ex qpage" style="--c:{B.CHC[p["ch"]]};--cs:{B.CHS[p["ch"]]}"><div class="hd"><span class="ch">CH{p["ch"]}</span><span class="no">{i:02d}</span><h1>{p["title"]}</h1><span class="tag">{p["tags"]}</span></div>
-<div class="body"><div class="card q"><div class="qcol"><span class="lb">문제 {i}</span><div class="qt">{p["q"]}</div><div class="zone"><div class="mz">{"".join(p["qr"])}</div></div></div><div class="wcol">✎ 답안 · 메커니즘</div></div></div>
-<div class="ft"><span>약품유기화학 2 · 기말 모의고사 (11문제)</span><span>{i + 1} / {total}</span></div></section>'''
+    q = B.qcard(p).replace('<span class="lb">문제 (Problem)</span>', f'<span class="lb">문제 {i} (Problem)</span>')
+    return (f'<section class="page ex1 qpage">{re.sub(r'<span class="(src|pr)[^"]*">[^<]*</span>', '', B.head(i, p))}<div class="body">{q}<div class="wcol">✎ 답안 · 메커니즘</div></div>'
+            f'<div class="ft"><span>약품유기화학 2 · 기말 모의고사 (11문제)</span><span>{i + 1} / {total}</span></div></section>')
 
 
 def main():
