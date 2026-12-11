@@ -92,15 +92,6 @@ def MPAGE(badge, title, sub, part, body, order, q=False, id=None):
 <div class="one"><span class="lb">🧠 순서</span><span>{order}</span></div>''')
 
 
-HLC = "#e03131"  # 피셔 강조 상자 색
-CAPC = "#5f3dc4"  # 그림 아래 이름 색
-FPCOL = False  # True면 피셔 OH 빨강 · HO 파랑
-
-
-def _fc(x):
-    return ("#e03131" if x == "OH" else "#1c7ed6" if x == "HO" else "#222") if FPCOL else "#222"
-
-
 def FP(rows, top="CHO", bot="CH₂OH", hl=(), cap="", w=None):
     """피셔 투영 SVG. rows = [(왼쪽, 오른쪽), ...] 위에서 아래로. top이 리스트면 위에 여러 줄(예: ['CH₂OH', 'C=O']).
     hl = 빨간 상자로 표시할 줄 번호(0부터)."""
@@ -123,13 +114,13 @@ def FP(rows, top="CHO", bot="CH₂OH", hl=(), cap="", w=None):
     for i, (a, b) in enumerate(rows):
         y = y0 + dy * (i + 1)
         if i in hl:
-            out.append(f'<rect x="{cx - 24 - lw + 4}" y="{y - 11}" width="{48 + lw + rw - 8}" height="21" rx="3" fill="none" stroke="{HLC}" stroke-width="1.4"/>')
+            out.append(f'<rect x="{cx - 24 - lw + 4}" y="{y - 11}" width="{48 + lw + rw - 8}" height="21" rx="3" fill="none" stroke="#e03131" stroke-width="1.4"/>')
         out.append(f'<line x1="{cx - 20}" y1="{y}" x2="{cx + 20}" y2="{y}" stroke="#222" stroke-width="1"/>')
-        out.append(t(cx - 23, y + 4, a, "end", _fc(a)))
-        out.append(t(cx + 23, y + 4, b, "start", _fc(b)))
+        out.append(t(cx - 23, y + 4, a, "end"))
+        out.append(t(cx + 23, y + 4, b, "start"))
     out.append(t(cx, y0 + dy * (n + 1) + 2, bot))
     if cap:
-        out.append(t(W / 2, H - 3, cap, c=CAPC))
+        out.append(t(W / 2, H - 3, cap, c="#5f3dc4"))
     return f'<span class="mol"><svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + "".join(out) + '</svg></span>'
 
 
@@ -160,7 +151,7 @@ def HW(c1, c2, c3, c4, c5=("CH₂OH", ""), cap="", ring="O", w=200, h=172):
         elif d:
             out.append(f'<line x1="{x}" y1="{y}" x2="{x}" y2="{y+22}" stroke="#222" stroke-width="1.1"/>' + t(x, y + 34, d))
     if cap:
-        out.append(f'<text x="{w/2}" y="{h-3}" text-anchor="middle" font-size="12" fill="{CAPC}" font-family="NotoKR,sans-serif">{cap}</text>')
+        out.append(f'<text x="{w/2}" y="{h-3}" text-anchor="middle" font-size="12" fill="#5f3dc4" font-family="NotoKR,sans-serif">{cap}</text>')
     return f'<span class="mol"><svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">' + "".join(out) + '</svg></span>'
 
 
@@ -189,6 +180,4 @@ LGAL = [("HO", "H"), ("H", "OH"), ("H", "OH"), ("HO", "H")]
 
 
 def mirror(rows):
-    """거울상: 좌우 교환. 왼쪽은 'HO', 오른쪽은 'OH'로 표기를 맞춘다."""
-    fl = {"OH": "HO"}; fr = {"HO": "OH"}
-    return [(fl.get(b, b), fr.get(a, a)) for a, b in rows]
+    return [(b, a) for a, b in rows]
