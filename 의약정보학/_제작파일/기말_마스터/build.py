@@ -29,7 +29,8 @@ def _w(c):
 def _cols(cards, k, extra=0):
     tot = sum(_w(c) for c in cards) + extra; out = [[]]; acc = extra
     for c in cards:
-        if acc >= tot * len(out) / k and len(out) < k and out[-1]:
+        left = len(cards) - sum(len(o) for o in out)
+        if out[-1] and len(out) < k and (acc >= tot * len(out) / k or left <= k - len(out)):
             out.append([])
         out[-1].append(c); acc += _w(c)
     return out
@@ -50,8 +51,9 @@ def _split(pg):
     A, B = cards[:cut], cards[cut:]
     ka, kb = min(k, len(A)), min(k, len(B))
     g = {1: "g1", 2: "g2", 3: "g3", 4: "g4"}
-    p1 = dict(pg, cols=_cols(A, ka, ex), g=g[ka], _sp=True)
-    p2 = dict(pg, cols=_cols(B, kb), g=g[kb], title=pg["title"] + " (계속)", sum=None, chev=None, _cont=True, _sp=True)
+    ca, cb = _cols(A, ka, ex), _cols(B, kb)
+    p1 = dict(pg, cols=ca, g=g[len(ca)], _sp=True)
+    p2 = dict(pg, cols=cb, g=g[len(cb)], title=pg["title"] + " (계속)", sum=None, chev=None, _cont=True, _sp=True)
     return [p1, p2]
 
 
