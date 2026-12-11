@@ -436,7 +436,7 @@ main="""<table class="t"><tr><th style="width:12%">실험</th><th>1조 결과</t
 <tr><td>4 경도</td><td>EDTA f 1.000 · 총경도 57.6, Ca 41.4, Mg 16.2 ppm</td><td>연수, 음용수 기준(300 ppm 이하) 만족</td></tr>
 <tr><td>5 요오드</td><td>I₂ f 1.003, Na₂S₂O₃ f′ 1.061 · 포비돈 <b>99.9%</b> · 아스코르브산 <b>98.8%</b></td><td>포비돈 적합, 아스코르브산 부적합</td></tr>
 <tr><td>6 UV</td><td>332 nm, A<sub>S</sub> 0.967 / A<sub>T</sub> 0.895 → <b>92.1%</b> (270 nm 92.4%)</td><td>함량기준 적합</td></tr>
-<tr><td>7 HPLC</td><td>LMS 데이터 대기 (Q<sub>T</sub>/Q<sub>S</sub>, 6회 반복, Rs·N·H)</td><td>UV 92.1%와 비교</td></tr></table>""",
+<tr><td>7 HPLC</td><td>RSD 1.13%(적합), Rs 7.88(부적합) · 1조 내부표준법 <b>58.0%</b>(검액 IS 면적 1.70배 → IS 분취 오차), 면적만 비교 98.8% · Rs 9.62, N 7300, H 0.034 mm · APAP(합성 4조) 순도 100%, 함량 110.8%</td><td>부적합 (IS 오차, UV 92.1%는 적합)</td></tr></table>""",
 side=card("tip", "📌 노트 규칙 최종 점검", """<ul style="margin:0"><li>쪽번호 연속(1권), 매 쪽 서명</li><li>부착물: 권·쪽 번호 + 간인</li>
 <li>원리 반 페이지 이상, 방법은 실제 한 대로</li><li>f 소수 셋째 자리</li><li>고찰: 원인 · 대책 · 개선</li>
 <li>표정 / 적정 구분, 결론 한 줄</li><li>실험 7: HPLC 시스템명 필수</li></ul>"""))
