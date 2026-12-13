@@ -6,6 +6,7 @@ TOC = [('00', '기말 시험 전략 · 출제 힌트', 'Exam strategy', '00'),
        ('02', '후보물질 선정 · PD · PK', 'Pharmacodynamics · ADME', '02'),
        ('03', '전임상 · GLP · 대체법 · 독성시험', 'Preclinical study', '03'),
        ('04', 'GLP to Clinic · NOAEL → MRSD', 'First-in-human dose', '04'),
+       ('📣', '수업답변 합본 22 (5~8문제 출제)', 'Q&amp;A compilation', 'qa'),
        ('★', '기말 대비 실전문제', 'Practice exam', 'ex'),
        ('✓', '헷갈리는 쌍 · 암기카드', 'Final review', 'ck')]
 
@@ -30,14 +31,14 @@ def add_cover():
     page(f'''<div class="cv-left"><div class="cv-k">PHAR278 · NEW DRUG DEVELOPMENT · 기말고사 대비 노트</div>
 <div class="cv-h"><span class="t1">신약개발개론</span>{grad("기말 9–15주")}<span class="t3">후보물질 · PD/PK · 전임상 · GLP to Clinic 통합 노트 (완성)</span></div>
 <div class="cv-flow">Hit → Lead → 후보물질 → PD · PK(ADME) → 전임상 · GLP → 대체법 → NOAEL · HED · MRSD</div>
-<div class="cv-chips"><span class="cv-chip">단원별 상세요약</span><span class="cv-chip">개념문제 42</span><span class="cv-chip">실전문제 44 (객관식 · O/X · 단답 · 서술)</span><span class="cv-chip">녹취록 6개 반영</span><span class="cv-chip">헷갈리는 쌍 · 암기카드</span></div>
+<div class="cv-chips"><span class="cv-chip">단원별 상세요약</span><span class="cv-chip">개념문제 42</span><span class="cv-chip">실전문제 44 (객관식 · O/X · 단답 · 서술)</span><span class="cv-chip">녹취록 6개 반영</span><span class="cv-chip">수업답변 합본 22 (5~8문제)</span><span class="cv-chip">헷갈리는 쌍 · 암기카드</span></div>
 <div class="cv-txt"><span class="r">기말 범위 = 9주차(Virtual screening)~</span> · 10주차 휴강, 13주차 녹화 보강 · 14주차(규제적 전임상·독성시험) · <b>15주차(GLP to Clinic, NOAEL → HED → MRSD)</b>까지 반영 = 기말 범위 완성. 기말 = <b>45점 · 객관식 + 단답 · 계산 문제</b>.<br>
 중간 형식: <b>객관식 26 · 단답 14 · 서술 0</b> → 보기는 <b>두 개념 맞바꾸기 · 한 단어 뒤집기</b> 중심.<br>
 단원마다 <b>상세요약 → 개념문제</b>, 마지막에 <b>실전문제 → 헷갈리는 쌍 · 암기카드</b>.<br>
 교수님이 “예시 문제로 내기 좋다”고 한 건 <b>분홍 태그</b>로 표시했어.</div>
 <div class="cv-stats">
 <div class="cv-st"><b>6</b><span>주차 반영<br>9 · 11~14 · 15</span></div>
-<div class="cv-st"><b>86</b><span>문제<br>개념 42 · 실전 44</span></div>
+<div class="cv-st"><b>95</b><span>문제<br>개념 42 · 실전 44 · 합본 9</span></div>
 <div class="cv-st"><b>6</b><span>녹취록<br>11/4 ~ 12/9</span></div>
 <div class="cv-st"><b>5</b><span>출제 힌트<br>계산 · 그래프 · 내성 · 사람 세포 · 이눌린</span></div></div></div>
 <div class="cv-toc"><div class="t">CONTENTS</div>{rows}</div>
@@ -76,6 +77,7 @@ def add_strategy():
   </div>
   <div class="callout trap" style="border-color:#f5b6cb;background:#fff1f5"><div class="t" style="color:#c2185b">📣 교수님이 직접 짚은 출제 후보</div><div class="small">
     <b>12주차</b> “요런 그래프들 제가 굉장히 좋아한다 … 약물 내성, 항암제 … <b>예시 문제로 내기에 굉장히 좋은 주제</b>” → <span class="p">potency/efficacy 그래프 해석 · 내성 시 EC50·Emax</span><br>
+    <b>12/12 공지</b> “<b>중간고사 이후 수업답변 합본</b>에서 <b>최소 5 · 최대 8문제</b>” → 📣 합본 파트 22개 · 각 슬라이드의 오해 ✗ · 결론 줄<br>
     <b>15주차</b> “<b>계산 문제</b> 나올 건데 <b>Km 값은 드릴 예정</b>” (NOAEL → HED → MRSD) · 오가노이드·칩 공통점 = <b>사람 세포</b>(“맞추면 5점?”)<br>
     <b>14주차</b> “<b>이눌린</b>은 잘 기억해 주셔야 된다” · 장벽은 “직접 주사 또는 약물 변화”<br>
     <b>13주차 보강</b> “동물을 이용하든 안 하든 보여야 될 것 = <b>안전성 평가 + 치료적 유효성 평가</b>” · 간 칩 세부 데이터는 “그렇게 기억하지 않으셔도 좋다”<br>

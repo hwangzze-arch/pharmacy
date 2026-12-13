@@ -25,6 +25,9 @@ for (w, stem, opts, ans, why), tgt in zip(MC, _t):
     _mc.append((w, stem, rest, tgt, why))
 MC = _mc
 CIR = "①②③④⑤"
+# 수업답변 합본(12/12 공지: 5~8문제 출제)과 연결되는 문항 → 합본 쪽
+QA = {1: 1, 11: 7, 14: 12, 19: 16, 21: 18, 23: 17, 24: 21, 33: 12}
+qa = lambda i: f'<br><span style="color:#c2185b;font-weight:700">합본 p.{QA[i]}</span>' if i in QA else ''
 TITLE = "신약개발개론 기말 통합 모의고사"
 pages = []
 
@@ -46,6 +49,7 @@ page(f'''<div class="cover">
 <tr><td>계산 서술 (NOAEL → HED → MRSD)</td><td>41</td><td>5점</td></tr></table>
 <div class="note">· 실제 기말 공지 반영: 45점 · 객관식 + 단답 · <b>계산 문제(Km 값만 제공 — HED 공식은 외워서)</b> · 중간 범위 미출제 · Q&amp;A도 범위<br>
 · 족보 메모대로 <b>보기를 한 단어씩 바꾼</b> 함정이 많아요. 계산기 없이 종이로 풀어 보세요.<br>
+· <b>12/12 공지: 수업답변 합본에서 5~8문제</b> → 이 모의고사엔 합본 연결 문항 8개(정답표에 <span style="color:#c2185b">합본 p.N</span> 표시).<br>
 · 문제지에는 정답이 없어요. 다 푼 뒤 뒤쪽 <b>정답·해설</b>로 채점 → 틀린 문항의 주차 노트로 복습.</div></div>''')
 
 # 객관식 6문항/쪽
@@ -73,10 +77,10 @@ page(f'<div class="q calc"><div class="qh"><span class="no">41</span><span class
 def ans_table(rows):
     return '<table class="t at"><tr><th style="width:9mm">번</th><th style="width:20mm">정답</th><th>해설</th><th style="width:20mm">주차</th></tr>' + ''.join(rows) + '</table>'
 
-mrows = [f'<tr><td>{i}</td><td class="c">{CIR[a - 1]}</td><td>{why}</td><td>{w}</td></tr>' for i, (w, s_, o, a, why) in enumerate(MC, 1)]
+mrows = [f'<tr><td>{i}</td><td class="c">{CIR[a - 1]}</td><td>{why}</td><td>{w}{qa(i)}</td></tr>' for i, (w, s_, o, a, why) in enumerate(MC, 1)]
 page(ans_table(mrows[:13]), ('정답·해설', '객관식 1~13', ''))
 page(ans_table(mrows[13:]), ('정답·해설', '객관식 14~25', ''))
-srows = [f'<tr><td>{i}</td><td><b>{a}</b></td><td>{w}</td></tr>' for i, (w, s_, a) in enumerate(SA, 26)]
+srows = [f'<tr><td>{i}</td><td><b>{a}</b></td><td>{w}{qa(i)}</td></tr>' for i, (w, s_, a) in enumerate(SA, 26)]
 steps_html = ''.join(f'<tr><td>{k}</td><td>{v}</td><td class="c">{p}점</td></tr>' for k, v, p in steps)
 page('<table class="t at"><tr><th style="width:9mm">번</th><th>정답</th><th style="width:26mm">주차</th></tr>' + ''.join(srows) + '</table>', ('정답·해설', '단답 26~40', ''))
 wk = {}
